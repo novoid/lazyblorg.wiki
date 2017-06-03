@@ -1,3 +1,7 @@
 Welcome to the lazyblorg wiki!
 
 [[Documentation]]
+
+[[Coding/]]
+
+[[file:Coding/Home.org]]

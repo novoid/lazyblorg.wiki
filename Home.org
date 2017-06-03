@@ -4,8 +4,8 @@ This wiki contains following information:
 
 - [[file:FAQs.org][FAQs]]
 - [[file:Roadmap.org][Roadmap]]
-- The five different [[file:Page%20Categories/Page%20Categories.org][Page Categories]]
-- A list of all supported Org-mode [[file:Syntax%20Elements/Syntax%20Elements.org][Syntax Elements]]
+- The five different [[file:Page Categories/Page Categories.org][Page Categories]]
+- A list of all supported Org-mode [[file:Syntax Elements/Syntax Elements.org][Syntax Elements]]
 - Related bonus stuff:
   - FIXXME
 

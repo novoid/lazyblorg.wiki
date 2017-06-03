@@ -1,6 +1,16 @@
 Welcome to the lazyblorg wiki!
 
-[[Documentation]]
+This wiki contains following information:
+
+- [[file:FAQs.org][FAQs]]
+- [[file:Roadmap.org][Roadmap]]
+- The five different [[file:Page%20Categories/Page%20Categories.org][Page Categories]]
+- A list of all supported Org-mode [[file:Syntax%20Elements/Syntax%20Elements.org][Syntax Elements]]
+- Related bonus stuff:
+  - FIXXME
+
+If you want to dive into the code of lazyblorg, here is some helpful
+documentation as well:
 
 [[Coding/]]
 

@@ -5,11 +5,13 @@ This wiki contains following information:
 - [[file:FAQs.org][FAQs]]
 - [[file:Roadmap.org][Roadmap]]
 - The five different [[file:Page Categories/Page Categories.org][Page Categories]]
-- The five different [[file:Page Categories.org][Page Categories]] 
+- The five different [[file:Page Categories.org][Page Categories]]
 
 - A list of all supported Org-mode [[file:Syntax Elements/Syntax Elements.org][Syntax Elements]]
 - Related bonus stuff:
   - FIXXME
+
+A link: [[file:test/mytest.org][my test file]]
 
 If you want to dive into the code of lazyblorg, here is some helpful
 documentation as well:

@@ -16,6 +16,3 @@ A link: [[file:test/mytest.org]]
 If you want to dive into the code of lazyblorg, here is some helpful
 documentation as well:
 
-[[Coding/]]
-
-[[file:Coding/Home.org]]

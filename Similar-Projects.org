@@ -1,29 +1,30 @@
-There are many (static) Org-mode to HTMl converters out there. Here
-are some of them I looked into plus link-lists to even more:
+There are many (static) Org-mode to HTMl converters out there. Here is
+link-list:
 
-- http://orgmode.org/worg/org-blog-wiki.html
+- [[http://orgmode.org/worg/org-blog-wiki.html][Org Blogs and Wikis]]
   - very good summary of all possible tools
     - Should I mention that lazyblorg beats them all? No, you're
       right - this is really obvious; silly me.
-- http://orgmode.org/worg/org-web.html
+- [[http://orgmode.org/worg/org-web.html][Web Pages Made with Org-Mode]]
   - list of web pages done with Org-mode
 
-Some notes of stuff I was looking into as well:
+Some notes of stuff I personally was looking into as well in the early
+stage:
 
-- https://bazaar.launchpad.net/~washort/+junk/pyporgan/files/head:/pyporgan/
+- [[https://bazaar.launchpad.net/~washort/+junk/pyporgan/files/head:/pyporgan/][~washort/+junk/pyporgan : files for revision 11]]
   - very clean
   - parses only structure -> very basic
-- https://github.com/bjonnh/PyOrgMode
+- [[https://github.com/bjonnh/PyOrgMode][GitHub - bjonnh/PyOrgMode: A python class for reading and writing orgmode files]]
   - very basic
 
-- http://atlanis.net/blog/posts/new-site-stasis.html
+- [[http://atlanis.net/blog/posts/new-site-stasis.html]]
   - a description on how to use Stasis to generate HTML from Org-mode
 
 - Org-mode > Octopress > Jekyll > HTML:
-  - http://www.railsonmaui.com/blog/2014/03/05/octopress-setup-with-github-and-org-mode-v2/
+  - [[http://www.railsonmaui.com/blog/2014/03/05/octopress-setup-with-github-and-org-mode-v2/][Org-Mode Octopress Setup V2 - Rails on Maui]]
 
-- https://github.com/kelvinh/org-page
-  - example set-up: http://cmacr.ae/blog/2015/01/18/org-page-blogging/
+- [[https://github.com/kelvinh/org-page][GitHub - kelvinh/org-page: A static site generator based on Emacs and org mode.]]
+  - example set-up: [[http://cmacr.ae/blog/2015/01/18/org-page-blogging/]]
 
-- https://github.com/renard/o-blog
+- [[https://github.com/renard/o-blog][GitHub - renard/o-blog: Standalone orgmode blog exporter.]]
   - using pandoc to convert markdown and Org-mode to HTML

@@ -26,7 +26,11 @@ that got the tag =:blog:= (or customized content of
 
 ** Headings Within a Blog Article
 
-Used for
+Headings within a blog article are migrated to HTML sub-headings of
+the article.
+
+If such a heading has the =NOEXPORT= tag, this section and its
+sub-headings are omitted in the end result.
 
 * Drawers
 

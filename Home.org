@@ -21,3 +21,5 @@ For people who want to dive into the source code:
 - [[file:Data-Structures.org][Data Structures]]
 - [[file:Python-Files.org][Python Files]]
 - [[file:Sanitizing.org][Sanitizing]]
+
+[[file:test/mytest.org][a test link]]

@@ -1,3 +1,5 @@
+[[file:Home.org][Home]]
+
 Using lazyblorg:
 - [[file:Page-Types.org][Page Types]] *must-read*
 - [[file:Orgmode-Elements.org][Orgmode Elements]] *must-read*
@@ -7,6 +9,6 @@ Using lazyblorg:
 - [[file:Similar-Projects.org][Similar Projects]]
 
 Coding:
-- [[file:Data-Structures.org][Data Structures]]
 - [[file:Python-Files.org][Python Files]]
+- [[file:Data-Structures.org][Data Structures]]
 - [[file:Sanitizing.org][Sanitizing]]

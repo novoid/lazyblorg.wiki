@@ -15,6 +15,11 @@ A link: [[file:test/mytest.org]]
 
 -----------------
 
+Please do read the lazyblorg [[https://github.com/novoid/lazyblorg][README]] first.
+
+The Wiki contains reference information for users of lazyblorg and
+people who want to look into the source code of lazyblorg.
+
 For *users of lazyblorg*:
 
 - [[file:Page-Types.org][Page Types]] - the five different types of pages of a lazyblorg blog

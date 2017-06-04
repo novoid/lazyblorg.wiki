@@ -207,3 +207,19 @@ implemented but moved to a (separate) user-story above.
     - with daily repeat -> so it gets noticed on the next day(s) too
     - in the description of that entry:
       - babel-sh-snippet with prepared command to re-try the run :-)
+
+* Naming
+
+«lazyblorg» - a mixture of lazy, blogging, blog, org-mode - emphasizes
+the fact that the *user* of it may be very lazy. This relates to the
+minimal effort she/he has to do in order to create a new blog entry.
+
+There are no hits in [[https://www.google.com/#fp%3De12793cfcde69436&hl%3Den&nfpr%3D1&q%3Dlazyblorg&safe%3Doff][Google search for "lazyblorg"]]. However, there
+are some for "lazyblog" (without the 'r').
+
+- Other cool names would be:
+  - invisiblorg
+    - invisible, blog, org-mode
+    - emphasizes the invisibility of the blog mechanism once it is
+      set up
+    - no hits for "[[https://www.google.com/#fp%3De12793cfcde69436&hl%3Den&nfpr%3D1&q%3Dinvisiblorg&safe%3Doff][invisiblorg]]" but some for "invisiblog" or "invisibl.org"

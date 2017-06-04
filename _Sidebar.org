@@ -1,1 +1,12 @@
-This is my side-bar
+Using lazyblorg:
+- [[file:Page%20Types.org][Page Types]]
+- [[file:Org-mode%20Elements.org][Org-mode Elements]]
+- [[file:FAQs.org][FAQs]]
+- [[file:Roadmap.org][Roadmap]]
+- [[file:Project%20Origin.org][Project Origin]]
+- [[file:Similar%20Projects.org][Similar Projects]]
+
+Coding:
+- [[file:Data%20Structures.org][Data Structures]]
+- [[file:Python%20Files.org][Python Files]]
+- [[file:Sanitizing.org][Sanitizing]]

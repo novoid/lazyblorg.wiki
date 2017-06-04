@@ -1,26 +1,14 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-04 18:22:40 vk>
+# Time-stamp: <2017-06-04 18:24:39 vk>
+
+NOTE: Some issues that are marked as DONE or CANCELED are moved to the
+corresponding archive-file "[[file:Roadmap.org_archive][Roadmap.org_archive]]".
 
 * header information                                               :noexport:
-:PROPERTIES:
-:CREATED:  [2013-01-08 Tue 14:24]
-:END:
 
-#+TITLE:     Roadmap of lazyblorg
 #+AUTHOR:    Karl Voit
-#+EMAIL:     tools@Karl-Voit.at
-#+DATE:
-#+DESCRIPTION:
-#+KEYWORDS:
 #+LANGUAGE:  en
-#+OPTIONS:   H:3 num:t toc:t \n:nil ::t |:t ^:t -:t f:t *:t <:t
-#+OPTIONS:   d:nil todo:t pri:nil tags:not-in-toc
-#+INFOJS_OPT: view:nil toc:nil ltoc:t mouse:underline buttons:0 path:http://orgmode.org/org-info.js
-#+EXPORT_SELECT_TAGS: export
 #+EXPORT_EXCLUDE_TAGS: noexport
-#+LINK_UP:
-#+LINK_HOME:
-#+XSLT:
 
 #+STARTUP: hidestars
 
@@ -33,14 +21,10 @@ http://orgmode.org/org.html#Per_002dfile-keywords
 #+TAGS: { wish(w) bug(b) userstory(u) inconsistency(i) question(q) architecture(a) tests(t) }
 http://orgmode.org/org.html#Setting-tags
 
-
 * Roadmap of lazyblorg
 :PROPERTIES:
 :VISIBILITY: children
 :END:
-
-NOTE: Some issues that are marked as DONE or CANCELED are moved to the
-corresponding archive-file "[[file:Roadmap.org_archive][Roadmap.org_archive]]".
 
 ** DONE spike: time-ordered-index data structure              :architecture:
 CLOSED: [2013-08-20 Tue 15:02]

@@ -1,5 +1,5 @@
 Using lazyblorg:
-- [[file:Page-Types.org][Page Types]]
+- [[file:Page-Types.org][*Page Types*]]
 - [[file:Orgmode-Elements.org][Orgmode Elements]]
 - [[file:FAQs.org][FAQs]]
 - [[file:Roadmap.org][Roadmap]]

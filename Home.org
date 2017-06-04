@@ -17,17 +17,17 @@ A link: [[file:test/mytest.org]]
 
 For *users of lazyblorg*:
 
-- [[file:Page%20Types.org][Page Types]] - the five different types of pages of a lazyblorg blog
+- [[file:Page-Types.org][Page Types]] - the five different types of pages of a lazyblorg blog
   - a definitive *must-read*
-- [[file:Org-mode%20Elements.org][Org-mode Elements]] - what Org-mode syntax elements you can use in lazyblorg
+- [[file:Orgmode-Elements.org][Orgmode Elements]] - what Org-mode syntax elements you can use in lazyblorg
   - most probably a *must-read*
 - [[file:FAQs.org][FAQs]] - frequently asked questions
 - [[file:Roadmap.org][Roadmap]] - what will be developed in the future
-- [[file:Project%20Origin.org][Project Origin]] - some stories about the origin of this project and its name
-- [[file:Similar%20Projects.org][Similar Projects]] - other static Org-mode to HTML conversion tools
+- [[file:Project-Origin.org][Project Origin]] - some stories about the origin of this project and its name
+- [[file:Similar-Projects.org][Similar Projects]] - other static Org-mode to HTML conversion tools
 
 For people who want to dive into the source code:
 
-- [[file:Data%20Structures.org][Data Structures]]
-- [[file:Python%20Files.org][Python Files]]
+- [[file:Data-Structures.org][Data Structures]]
+- [[file:Python-Files.org][Python Files]]
 - [[file:Sanitizing.org][Sanitizing]]

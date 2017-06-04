@@ -1,8 +1,12 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-04 18:24:39 vk>
+# Time-stamp: <2017-06-04 18:26:19 vk>
 
 NOTE: Some issues that are marked as DONE or CANCELED are moved to the
 corresponding archive-file "[[file:Roadmap.org_archive][Roadmap.org_archive]]".
+
+Because of the limitations of the orgmode visualization of GitHub
+Wiki, this file is best viewed in GNU/Emacs directly (after
+downloading it): =TODO= keywords, tags, drawers,…
 
 * header information                                               :noexport:
 

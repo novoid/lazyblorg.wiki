@@ -1,6 +1,6 @@
 Using lazyblorg:
-- [[file:Page-Types.org][*Page Types*]]
-- [[file:Orgmode-Elements.org][Orgmode Elements]]
+- [[file:Page-Types.org][Page Types]] *must-read*
+- [[file:Orgmode-Elements.org][Orgmode Elements]] *must-read*
 - [[file:FAQs.org][FAQs]]
 - [[file:Roadmap.org][Roadmap]]
 - [[file:Project-Origin.org][Project Origin]]

@@ -1,12 +1,12 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-04 18:19:38 vk>
+# Time-stamp: <2017-06-04 18:22:40 vk>
 
 * header information                                               :noexport:
 :PROPERTIES:
 :CREATED:  [2013-01-08 Tue 14:24]
 :END:
 
-#+TITLE:     lazyblorg development informations and issue tracker
+#+TITLE:     Roadmap of lazyblorg
 #+AUTHOR:    Karl Voit
 #+EMAIL:     tools@Karl-Voit.at
 #+DATE:

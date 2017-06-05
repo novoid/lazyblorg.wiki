@@ -104,9 +104,9 @@ Example:
 
 One or more asterisks followed by at least one whitespace character.
 
-| *Element* | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved                   |
-|-----------+------------+---------+---------+-------------+----------------+--------+--------------------------------------|
-| Heading   | x          | x       | x       | x           | x              |        | =#SECTION-TITLE#=, =#SECTION-LEVEL#= |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved                   |
+|------------+---------+---------+-------------+----------------+--------+--------------------------------------|
+| x          | x       | x       | x           | x              |        | =#SECTION-TITLE#=, =#SECTION-LEVEL#= |
 
 ** Headings That Start a Blog Article
 
@@ -157,9 +157,9 @@ If the parser is in the state where it is looking for content and this
 content is not a drawer, horizontal ruler, empty line, block, colon
 block, table, heading or list, it is classified as a plain paragraph.
 
-| *Element* | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|-----------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| Paragraph | x          | x       | x       | x           | x              |        | =#PAR-CONTENT#=    |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          | x       | x       | x           | x              |        | =#PAR-CONTENT#=    |
 
 * Horizontal Rulers
 
@@ -174,12 +174,15 @@ Lists are recognized with =-=, or =+=, or any number followed by a
 dot, followed by a space character, an optional checkbox (=[ ]= filled
 with one arbitrary character) and text.
 
+Currently, blog articles must not start with a list. See [[https://github.com/novoid/lazyblorg/issues/10][this issue]].
+Also, a blog article must not end with a list. See [[https://github.com/novoid/lazyblorg/issues/4][this issue]].
+
 Lists must not be interrupted by empty lines: an empty line ends the
 current list.
 
-| *Element*  | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|------------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| List items | x          | x       | x       | x           | x              |        | =#CONTENT#=        |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          | x       | x       | x           | x              |        | =#CONTENT#=        |
 
 * Tables
 
@@ -190,7 +193,11 @@ Table formulas are ignored and therefore omitted.
 
 Tables are HTMLized via pandoc.
 
-See [[file:Sanitizing.org][Sanitizing]]: tables do miss some sanitizing.
+Tables do miss some sanitizing:
+
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+|            | x       |         |             |                | x      |                    |
 
 * Blocks
 
@@ -206,9 +213,9 @@ Please note the different handling for HTML blocks.
 
 SRC-blocks do miss some sanitizing:
 
-| *Element* | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|-----------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| Src block | x          |         |         |             |                |        | =#NAME#=           |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          |         |         |             |                |        | =#NAME#=           |
 
 ** EXPORT
 
@@ -217,33 +224,33 @@ either =HTML= or =LATEX=.
 
 ** EXAMPLE
 
-EXAMPLE-blocks do miss some sanitizing.
+EXAMPLE-blocks do miss some sanitizing:
 
-| *Element*     | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|---------------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| Example block | x          |         |         |             |                |        | =#NAME#=           |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          |         |         |             |                |        | =#NAME#=           |
 
 ** VERSE
 
-| *Element*   | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|-------------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| Verse block | x          | x       | x       | x           |                |        | =#NAME#=           |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          | x       | x       | x           |                |        | =#NAME#=           |
 
 ** QUOTE
 
-| *Element*   | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|-------------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| Quote block | x          | x       | x       | x           |                |        | =#NAME#=           |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          | x       | x       | x           |                |        | =#NAME#=           |
 
 ** CENTER
 
 ** HTML
 
-HTML-blocks do miss some sanitizing.
+HTML-blocks do miss some sanitizing:
 
-| *Element*  | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|------------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| HTML block | x          |         |         |             |                |        | =#NAME#=           |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          |         |         |             |                |        | =#NAME#=           |
 
 *** Named HTML Blocks
 
@@ -282,11 +289,11 @@ into your lazyblorg article.
 
 LaTeX blocks are HTMLized via pandoc.
 
-LaTeX-blocks do miss some sanitizing.
+LaTeX-blocks do miss some sanitizing:
 
-| *Element*   | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|-------------+------------+---------+---------+-------------+----------------+--------+--------------------|
-| LaTeX block |            | x       |         |             |                | x      |                    |
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+|            | x       |         |             |                | x      |                    |
 
 * Colon Blocks
 
@@ -298,7 +305,11 @@ Colon blocks are blocks such as following example:
 Colon blocks are the most safe way to embed source of any kind. ASCII
 format and line breaks are preserved.
 
-See [[file:Sanitizing.org][Sanitizing]]: Colon-blocks do miss some sanitizing.
+Colon-blocks do miss some sanitizing:
+
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          |         |         |             |                |        | =#NAME#=           |
 
 * Comment Lines
 

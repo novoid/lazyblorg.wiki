@@ -19,6 +19,7 @@ during HTMLization as implemented in =/lib/htmlizer.py= →
   - supported
     - *bold* (asterisks) → =<b>=
     - ~code~ (tilde) → =<code>=
+      - See [[https://github.com/novoid/lazyblorg/issues/5][this issue]]
     - =verbatim= (equality signs) → =<code>=
 - URL Ampersand :: fixing something I broke above
   - see =fix_ampersands_in_url(…)=

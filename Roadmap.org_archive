@@ -3487,3 +3487,51 @@ line 137, column 14: XML parsing error: <unknown>:137:14: not well-formed (inval
     - Attribute names must be in lower case
     - Attribute values must be quoted
     - Attribute minimization is forbidden
+
+** DONE lb-manual on GitHub Wiki [2/2]
+CLOSED: [2017-06-05 Mon 12:07]
+:PROPERTIES:
+:CREATED:  [2017-04-11 Tue 08:12]
+:ARCHIVE_TIME: 2017-06-05 Mon 12:07
+:ARCHIVE_FILE: ~/frankie/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-05 Mon 12:07]
+:END:
+
+- old idea: manual on publicvoit:
+  - id:lazyblorg-docu id:lazyblorg-docu-blocks
+    id:lazyblorg-docu-how-to-use and so on ...
+
+*** DONE Basic structure: documents and headings
+CLOSED: [2017-06-04 Sun 18:17] SCHEDULED: <2017-06-04 Sun>
+:PROPERTIES:
+:CREATED:  [2017-06-03 Sat 09:49]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-04 Sun 18:17]
+- Rescheduled from "[2017-06-03 Sat]" on [2017-06-03 Sat 22:33]
+:END:
+
+- Home: links to jump pages below
+- FAQs
+- Roadmap.org
+
+- Page Categories/*
+- Syntax Elements/*
+  - Syntax overview
+  - one page per element
+- Bonus/*
+- Coding/*
+
+*** DONE migrate current documentation to wiki
+CLOSED: [2017-06-05 Mon 12:07] SCHEDULED: <2017-06-04 Sun>
+:PROPERTIES:
+:CREATED:  [2017-06-03 Sat 09:50]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-05 Mon 12:07]
+:END:

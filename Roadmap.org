@@ -1,8 +1,12 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-04 18:26:19 vk>
+# Time-stamp: <2017-06-05 12:07:39 vk>
 
-NOTE: Some issues that are marked as DONE or CANCELED are moved to the
-corresponding archive-file "[[file:Roadmap.org_archive][Roadmap.org_archive]]".
+This file holds notes, ideas, sketches, brainstorming-output related
+to the project. This is the «personal playground» of Karl and his
+ideas on lazyblorg.
+
+NOTE: Most headings that are marked as DONE or CANCELED are moved to
+the corresponding archive-file =Roadmap.org_archive=.
 
 Because of the limitations of the orgmode visualization of GitHub
 Wiki, this file is best viewed in GNU/Emacs directly (after
@@ -350,42 +354,6 @@ for tag, count in TAGS.items():
 : <a href="tag-cloud" class="size-0">tag-cloud</a>
 
 That's all. No need for a library ;-)
-
-** STARTED lb-manual on GitHub Wiki [1/2]
-:PROPERTIES:
-:CREATED:  [2017-04-11 Tue 08:12]
-:END:
-
-- old idea: manual on publicvoit:
-  - id:lazyblorg-docu id:lazyblorg-docu-blocks
-    id:lazyblorg-docu-how-to-use and so on ...
-
-*** DONE Basic structure: documents and headings
-CLOSED: [2017-06-04 Sun 18:17] SCHEDULED: <2017-06-04 Sun>
-:PROPERTIES:
-:CREATED:  [2017-06-03 Sat 09:49]
-:END:
-:LOGBOOK:
-- State "DONE"       from "STARTED"    [2017-06-04 Sun 18:17]
-- Rescheduled from "[2017-06-03 Sat]" on [2017-06-03 Sat 22:33]
-:END:
-
-- Home: links to jump pages below
-- FAQs
-- Roadmap.org
-
-- Page Categories/*
-- Syntax Elements/*
-  - Syntax overview
-  - one page per element
-- Bonus/*
-- Coding/*
-
-*** STARTED migrate current documentation to wiki
-SCHEDULED: <2017-06-04 Sun>
-:PROPERTIES:
-:CREATED:  [2017-06-03 Sat 09:50]
-:END:
 
 ** NEXT Blog entries can not start with a list                                                  :bug:
 :PROPERTIES:

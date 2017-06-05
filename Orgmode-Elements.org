@@ -75,7 +75,7 @@ See [[file:Sanitizing.org][Sanitizing]] for all elements that may contain those 
 ** Links to Web Pages (External Links)
 
 Any http(s)-links within an Org-mode article will result in
-: <a href="…">…</a>=
+: <a href="…">…</a>
 in the resulting HTML. See [[file:Sanitizing.org][Sanitizing]] for all elements that may
 contain those links.
 

@@ -17,12 +17,12 @@ during HTMLization as implemented in =/lib/htmlizer.py= →
 - Text Format :: Transforms simple text formatting syntax into HTML entities
   - see =htmlize_simple_text_formatting(…)=
   - supported
-    - *bold* → =<b>=
-    - ~code~ → =<code>=
-    - =verbatim= → =<code>=
+    - *bold* (asterisks) → =<b>=
+    - ~code~ (tilde) → =<code>=
+    - =verbatim= (equality signs) → =<code>=
 - URL Ampersand :: fixing something I broke above
   - see =fix_ampersands_in_url(…)=
-  - =sanitize_html_characters()= (mentioned above) is really dumb and
+  - =sanitize_html_characters(…)= (mentioned above) is really dumb and
     replaces ampersands in URLs as well. This method finds those
     broken URLs and fixes them.
   - If this method of fixing something that should be done in a
@@ -43,16 +43,16 @@ during HTMLization as implemented in =/lib/htmlizer.py= →
 
 | *Element*        | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved                   |
 |------------------+------------+---------+---------+-------------+----------------+--------+--------------------------------------|
-| Paragraph        | x          | x       | x       | x           | x              |        | =#PAR-CONTENT#=                      |
-| Horizontal ruler |            |         |         |             |                |        |                                      |
-| Heading          | x          | x       | x       | x           | x              |        | =#SECTION-TITLE#=, =#SECTION-LEVEL#= |
-| List items       | x          | x       | x       | x           | x              |        | =#CONTENT#=                          |
-| HTML block       | x          |         |         |             |                |        | =#NAME#=                             |
-| Verse block      | x          | x       | x       | x           |                |        | =#NAME#=                             |
-| Example block    | x          |         |         |             |                |        | =#NAME#=                             |
-| Colon block      | x          |         |         |             |                |        | =#NAME#=                             |
-| Quote block      | x          | x       | x       | x           |                |        | =#NAME#=                             |
-| Src block        | x          |         |         |             |                |        | =#NAME#=                             |
-| Table            |            | x       |         |             |                | x      |                                      |
-| LaTeX block      |            | x       |         |             |                | x      |                                      |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#paragraphs][Paragraph]]        | x          | x       | x       | x           | x              |        | =#PAR-CONTENT#=                      |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#horizontal-rulers][Horizontal ruler]] |            |         |         |             |                |        |                                      |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#headings][Heading]]          | x          | x       | x       | x           | x              |        | =#SECTION-TITLE#=, =#SECTION-LEVEL#= |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#lists][List items]]       | x          | x       | x       | x           | x              |        | =#CONTENT#=                          |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#html][HTML block]]       | x          |         |         |             |                |        | =#NAME#=                             |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#verse][Verse block]]      | x          | x       | x       | x           |                |        | =#NAME#=                             |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#example][Example block]]    | x          |         |         |             |                |        | =#NAME#=                             |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#colon-blocks][Colon block]]      | x          |         |         |             |                |        | =#NAME#=                             |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#quote][Quote block]]      | x          | x       | x       | x           |                |        | =#NAME#=                             |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#src][Src block]]        | x          |         |         |             |                |        | =#NAME#=                             |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#tables][Table]]            |            | x       |         |             |                | x      |                                      |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#latex][LaTeX block]]      |            | x       |         |             |                | x      |                                      |
 | Others           |            | x       |         |             |                | x      |                                      |

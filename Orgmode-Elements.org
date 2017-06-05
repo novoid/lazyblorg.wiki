@@ -14,12 +14,13 @@ In the source code, following things can be checked:
 - =/lib/orgparser.py= → =parse_orgmode_file(…)=
 - =/lib/htmlizer.py= → =sanitize_and_htmlize_blog_content(…)=
 
-If you want to know which sanitizing is done on what element, take a
-look at [[file:Sanitizing.org][Sanitizing]].
+If you want to get an overview on which sanitizing operation is done
+on what element, take a look at [[file:Sanitizing.org][Sanitizing]]. It also contains a
+description on the labels used in the sanitizing tables below.
 
 * Links
 
-** Linking Other Blog Articles
+** Linking Other Blog Articles (Internal Links)
 
 For linking to another blog article within the same blog, please do
 use =:ID:= properties.
@@ -53,13 +54,13 @@ For example:
 
 See [[file:Sanitizing.org][Sanitizing]] for all elements that may contain those internal links.
 
-** Links to Web Pages
+** Links to Web Pages (External Links)
 
 Any http(s)-links within an Org-mode article will result in =<a
 href="…">…</a>= link in the resulting HTML. See [[file:Sanitizing.org][Sanitizing]] for all
 elements that may contain those links.
 
-* Including External Content
+* Embedding External Content
 
 Please do read about [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#html][HTML blocks]] to include HTML snippets such as
 tweets or YouTube videos.
@@ -102,6 +103,10 @@ Example:
 * Headings
 
 One or more asterisks followed by at least one whitespace character.
+
+| *Element* | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved                   |
+|-----------+------------+---------+---------+-------------+----------------+--------+--------------------------------------|
+| Heading   | x          | x       | x       | x           | x              |        | =#SECTION-TITLE#=, =#SECTION-LEVEL#= |
 
 ** Headings That Start a Blog Article
 
@@ -152,6 +157,10 @@ If the parser is in the state where it is looking for content and this
 content is not a drawer, horizontal ruler, empty line, block, colon
 block, table, heading or list, it is classified as a plain paragraph.
 
+| *Element* | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|-----------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| Paragraph | x          | x       | x       | x           | x              |        | =#PAR-CONTENT#=    |
+
 * Horizontal Rulers
 
 At least five minus characters =-= followed only by optional
@@ -167,6 +176,10 @@ with one arbitrary character) and text.
 
 Lists must not be interrupted by empty lines: an empty line ends the
 current list.
+
+| *Element*  | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| List items | x          | x       | x       | x           | x              |        | =#CONTENT#=        |
 
 * Tables
 
@@ -191,7 +204,11 @@ Please note the different handling for HTML blocks.
 
 ** SRC
 
-See [[file:Sanitizing.org][Sanitizing]]: SRC-blocks do miss some sanitizing.
+SRC-blocks do miss some sanitizing:
+
+| *Element* | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|-----------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| Src block | x          |         |         |             |                |        | =#NAME#=           |
 
 ** EXPORT
 
@@ -200,14 +217,33 @@ either =HTML= or =LATEX=.
 
 ** EXAMPLE
 
-See [[file:Sanitizing.org][Sanitizing]]: EXAMPLE-blocks do miss some sanitizing.
+EXAMPLE-blocks do miss some sanitizing.
+
+| *Element*     | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|---------------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| Example block | x          |         |         |             |                |        | =#NAME#=           |
 
 ** VERSE
+
+| *Element*   | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|-------------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| Verse block | x          | x       | x       | x           |                |        | =#NAME#=           |
+
 ** QUOTE
+
+| *Element*   | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|-------------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| Quote block | x          | x       | x       | x           |                |        | =#NAME#=           |
+
 ** CENTER
+
 ** HTML
 
-See [[file:Sanitizing.org][Sanitizing]]: HTML-blocks do miss some sanitizing.
+HTML-blocks do miss some sanitizing.
+
+| *Element*  | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| HTML block | x          |         |         |             |                |        | =#NAME#=           |
 
 *** Named HTML Blocks
 
@@ -221,7 +257,6 @@ content.
 : #+END_EXPORT
 
 … results in something similar to:
-
 
 : <a href="http://Karl-Voit.at">Link to my webpage</a>
 
@@ -239,21 +274,29 @@ into your lazyblorg article.
 : <a href="http://Karl-Voit.at">Link to my webpage</a>
 : #+END_EXPORT
 
-[[http://Karl-Voit.at][Link to my webpage]]
+… results in something similar to: [[http://Karl-Voit.at][Link to my webpage]]
 
 ** ASCII
+
 ** LATEX
 
 LaTeX blocks are HTMLized via pandoc.
 
-See [[file:Sanitizing.org][Sanitizing]]: LaTeX-blocks do miss some sanitizing.
+LaTeX-blocks do miss some sanitizing.
+
+| *Element*   | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|-------------+------------+---------+---------+-------------+----------------+--------+--------------------|
+| LaTeX block |            | x       |         |             |                | x      |                    |
 
 * Colon Blocks
 
-Colon blocks such as following example:
+Colon blocks are blocks such as following example:
 
 : : Lines that start with a colon and a space
 : : are colon blocks.
+
+Colon blocks are the most safe way to embed source of any kind. ASCII
+format and line breaks are preserved.
 
 See [[file:Sanitizing.org][Sanitizing]]: Colon-blocks do miss some sanitizing.
 

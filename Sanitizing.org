@@ -16,11 +16,7 @@ during HTMLization as implemented in =/lib/htmlizer.py= →
     well.
 - Text Format :: Transforms simple text formatting syntax into HTML entities
   - see =htmlize_simple_text_formatting(…)=
-  - supported
-    - *bold* (asterisks) → =<b>=
-    - ~code~ (tilde) → =<code>=
-      - See [[https://github.com/novoid/lazyblorg/issues/5][this issue]]
-    - =verbatim= (equality signs) → =<code>=
+  - see [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#basic-text-formatting][help on basic text formatting]]
 - URL Ampersand :: fixing something I broke above
   - see =fix_ampersands_in_url(…)=
   - =sanitize_html_characters(…)= (mentioned above) is really dumb and

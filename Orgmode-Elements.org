@@ -18,6 +18,24 @@ If you want to get an overview on which sanitizing operation is done
 on what element, take a look at [[file:Sanitizing.org][Sanitizing]]. It also contains a
 description on the labels used in the sanitizing tables below.
 
+* Basic Text Formatting
+
+Currently supported [[http://orgmode.org/manual/Emphasis-and-monospace.html#Emphasis-and-monospace][Org-mode text formatting]]:
+
+| *Example*  | *Using Characters* | *Results in HTML* | *Notes*        |
+|------------+--------------------+-------------------+----------------|
+| *bold*     | asterisks          | =<b>=             |                |
+| ~code~     | tilde              | =<code>=          | See [[https://github.com/novoid/lazyblorg/issues/5][this issue]] |
+| =verbatim= | equality signs     | =<code>=          |                |
+
+Not yet supported, raise an issue or send a merge request if you need
+it:
+- /italic/
+- _underlined_
+- +strike-through+
+- [[http://orgmode.org/manual/Special-symbols.html#Special-symbols][special symbols]]
+- [[http://orgmode.org/manual/Subscripts-and-superscripts.html#Subscripts-and-superscripts][subscripts and superscripts]]
+
 * Links
 
 ** Linking Other Blog Articles (Internal Links)
@@ -108,6 +126,10 @@ One or more asterisks followed by at least one whitespace character.
 |------------+---------+---------+-------------+----------------+--------+--------------------------------------|
 | x          | x       | x       | x           | x              |        | =#SECTION-TITLE#=, =#SECTION-LEVEL#= |
 
+Like horizontal rulers, the first sub-heading does separate the teaser
+part of an article from the rest of it. Teasers are shown on the entry
+page as well as in the teaser-only feed.
+
 ** Headings That Start a Blog Article
 
 Recognized as a potential blog article heading when it is a heading
@@ -127,6 +149,9 @@ sub-headings are omitted in the end result.
 Drawers must not be intended and directly follow a heading. After the
 first empty line, the parser is looking for Org-mode elements that are
 not drawers.
+
+Drawers and its content is not visible in the HTML output. They are
+just parsed for the meta-data described in the next sections.
 
 ** PROPERTIES Drawers
 :PROPERTIES:
@@ -165,6 +190,10 @@ block, table, heading or list, it is classified as a plain paragraph.
 
 At least five minus characters =-= followed only by optional
 whitespace characters.
+
+Like the first sub-heading, horizontal rulers do separate the teaser
+part of an article from the rest of it. Teasers are shown on the entry
+page as well as in the teaser-only feed.
 
 * Lists
 
@@ -209,6 +238,9 @@ Optional names can pre-pended a block: lines starting with =#+NAME: =
 (case insensitive). Those names are used as captions for the blocks.
 Please note the different handling for HTML blocks.
 
+[[http://orgmode.org/manual/Paragraphs.html#Paragraphs][Enforcing line breaks]] is not yet supported with lazyblorg. Open an
+issue if you need it.
+
 ** SRC
 
 SRC-blocks do miss some sanitizing:
@@ -221,6 +253,55 @@ SRC-blocks do miss some sanitizing:
 
 Note: lazyblorg looks into =block_type_export_backend= which holds
 either =HTML= or =LATEX=.
+
+*** HTML
+
+HTML-blocks do miss some sanitizing:
+
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          |         |         |             |                |        | =#NAME#=           |
+
+**** Named HTML Blocks
+
+If an HTML block has a name associated, it gets included into the blog
+article with a caption and the HTML source rendered as visible
+content.
+
+: #+NAME: This is the caption
+: #+BEGIN_EXPORT html
+: <a href="http://Karl-Voit.at">Link to my webpage</a>
+: #+END_EXPORT
+
+… results in something similar to:
+
+: <a href="http://Karl-Voit.at">Link to my webpage</a>
+
+The caption/name/title is omitted at the moment. See [[https://github.com/novoid/lazyblorg/issues/11][this related
+issue]].
+
+**** HTML Blocks Without a Name
+
+If an HTML block has no name associated, its HTML source code is
+written as is into the HTML output of the blog article. This way, you
+can add HTML snippets for tweets, videos or other content directly
+into your lazyblorg article.
+
+: #+BEGIN_EXPORT html
+: <a href="http://Karl-Voit.at">Link to my webpage</a>
+: #+END_EXPORT
+
+… results in something similar to: [[http://Karl-Voit.at][Link to my webpage]]
+
+*** LATEX
+
+LaTeX blocks are HTMLized via pandoc.
+
+LaTeX-blocks do miss some sanitizing:
+
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+|            | x       |         |             |                | x      |                    |
 
 ** EXAMPLE
 
@@ -244,56 +325,11 @@ EXAMPLE-blocks do miss some sanitizing:
 
 ** CENTER
 
-** HTML
-
-HTML-blocks do miss some sanitizing:
-
-| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|------------+---------+---------+-------------+----------------+--------+--------------------|
-| x          |         |         |             |                |        | =#NAME#=           |
-
-*** Named HTML Blocks
-
-If an HTML block has a name associated, it gets included into the blog
-article with a caption and the HTML source rendered as visible
-content.
-
-: #+NAME: This is the caption
-: #+BEGIN_EXPORT html
-: <a href="http://Karl-Voit.at">Link to my webpage</a>
-: #+END_EXPORT
-
-… results in something similar to:
-
-: <a href="http://Karl-Voit.at">Link to my webpage</a>
-
-The caption/name/title is omitted at the moment. See [[https://github.com/novoid/lazyblorg/issues/11][this related
-issue]].
-
-*** HTML Blocks Without a Name
-
-If an HTML block has no name associated, its HTML source code is
-written as is into the HTML output of the blog article. This way, you
-can add HTML snippets for tweets, videos or other content directly
-into your lazyblorg article.
-
-: #+BEGIN_EXPORT html
-: <a href="http://Karl-Voit.at">Link to my webpage</a>
-: #+END_EXPORT
-
-… results in something similar to: [[http://Karl-Voit.at][Link to my webpage]]
+Parsed but has no effect. Raise an issue or send a merge request in case you need it.
 
 ** ASCII
 
-** LATEX
-
-LaTeX blocks are HTMLized via pandoc.
-
-LaTeX-blocks do miss some sanitizing:
-
-| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
-|------------+---------+---------+-------------+----------------+--------+--------------------|
-|            | x       |         |             |                | x      |                    |
+Parsed but has no effect. Raise an issue or send a merge request in case you need it.
 
 * Colon Blocks
 
@@ -302,10 +338,9 @@ Colon blocks are blocks such as following example:
 : : Lines that start with a colon and a space
 : : are colon blocks.
 
-Colon blocks are the most safe way to embed source of any kind. ASCII
-format and line breaks are preserved.
-
-Colon-blocks do miss some sanitizing:
+Colon blocks are the safest way to embed characters of any kind. Their
+text format and line breaks are preserved, nothing gets interpreted or
+replaced. Therefore, colon-blocks do miss some sanitizing on purpose:
 
 | HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
 |------------+---------+---------+-------------+----------------+--------+--------------------|

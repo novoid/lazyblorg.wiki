@@ -54,9 +54,9 @@ For example:
 : :LOGBOOK:
 : - State "DONE"       from "NEXT"       [2017-06-04 Sun 18:15]
 : :END:
-:
+: …
 : This is the interesting stuff.
-:
+: …
 : *** DONE A Boring Article Referring To Another One     :blog:example:
 : CLOSED: [2017-05-27 Sat 17:43] SCHEDULED: <2017-05-28 Sun>
 : :PROPERTIES:
@@ -66,7 +66,7 @@ For example:
 : :LOGBOOK:
 : - State "DONE"       from "NEXT"       [2017-05-27 Sat 17:43]
 : :END:
-:
+: …
 : In case you want to read something really interesing,
 : visit [[id:2017-06-04-interesting][my other article]] in this blog.
 
@@ -74,9 +74,10 @@ See [[file:Sanitizing.org][Sanitizing]] for all elements that may contain those 
 
 ** Links to Web Pages (External Links)
 
-Any http(s)-links within an Org-mode article will result in =<a
-href="…">…</a>= link in the resulting HTML. See [[file:Sanitizing.org][Sanitizing]] for all
-elements that may contain those links.
+Any http(s)-links within an Org-mode article will result in
+: <a href="…">…</a>=
+in the resulting HTML. See [[file:Sanitizing.org][Sanitizing]] for all elements that may
+contain those links.
 
 * Embedding External Content
 
@@ -89,7 +90,7 @@ There was [[https://dev.twitter.com/rest/reference/get/statuses/oembed][no need 
 procedure:
 
 1. insert an HTML block into your Org blog article
-   - Easily done via entering "<h" + =TAB=
+   - Easily done via entering =<h= + pressing the =TAB= key
 2. go to the tweet you would like to embed in your browser
    - select the three dots below the Tweet
    - select "Embed Tweet"
@@ -108,7 +109,7 @@ Example:
 ** Embed YouTube Videos
 
 1. insert an HTML block into your Org blog article
-   - Easily done via entering =<h= + =TAB=
+   - Easily done via entering =<h= + pressing the =TAB= key
 2. retrieve the YouTube URL of your video
 3. replace (only!) =HTVgPw7TR_k= in the snippet example below with the video ID of your video
 

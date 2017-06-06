@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-05 12:09:52 vk>
+# Time-stamp: <2017-06-06 21:32:37 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -355,6 +355,167 @@ for tag, count in TAGS.items():
 : <a href="tag-cloud" class="size-0">tag-cloud</a>
 
 That's all. No need for a library ;-)
+** STARTED embed images that are defined by tsfile-statements [2/10]                      :userstory:
+SCHEDULED: <2017-06-06 Tue>
+:PROPERTIES:
+:CREATED:  [2014-01-29 Wed 17:30]
+:END:
+
+New Git branch: "images".
+
+*** Brainstorming/Research
+
+- article mentions following:
+: [[tsfile:2014-01-29 foo bar.png]]
+
+- http://orgmode.org/org.html#Images-and-tables
+  : #+CAPTION: This is the caption for the next figure link (or table)
+  : #+NAME:   fig:SED-HR4049
+  : [[./img/a.jpg]]
+
+- http://orgmode.org/org.html#Images-in-HTML-export or [[info:org#Images%20in%20HTML%20export][info:org#Images in HTML export]]
+  : #+CAPTION: A black cat stalking a spider
+  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
+  : [[./img/a.jpg]]
+
+- http://orgmode.org/org.html#Images-in-LaTeX-export
+  :  #+ATTR_LATEX: :width 5cm :options angle=90
+  :  [[./img/sed-hr4049.pdf]]
+  - or:
+  : #+ATTR_LATEX: :float wrap :width 0.38\textwidth :placement
+  : {r}{0.4\textwidth} [[./img/hst.png]]
+
+- [>] scaling images -> probably future feature instead of here!
+  - if scaled, add its size-identifier to original file name
+    - "2014-01-29 file name.png" -> "42em/2014-01-29 file name - scaled 42em.png" → I had a better idea later on (see below)
+    - makes it possible to use same file with different scaling
+      sizes
+
+*** DONE Format to tell width/height
+
+- http://orgmode.org/worg/org-tutorials/images-and-xhtml-export.html
+  : #+ATTR_HTML: alt="Zoomed image."
+  : #+ATTR_HTML: width="300" style="border:2px solid black;"
+  : #+ATTR_HTML: style="float:left;"
+  : [[image]]
+  - *Does not work* see test in next heading!
+- multiple attr-lines per image
+  - RegEx: "#+ATTR_HTML: " followed by one or more "alt=[...]", "width=[...]", "height=[...]", "style=[...]"
+  - alt -> write directly to alt attribute
+  - width/height -> write directly to width/height attribute
+  - style -> write directly to style attribute
+
+**** DONE test HTML export to clear up format of parameters
+CLOSED: [2017-06-05 Mon 17:28]
+:PROPERTIES:
+:CREATED:  [2017-06-05 Mon 17:23]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-05 Mon 17:28]
+:END:
+
+Why?
+
+- http://orgmode.org/org.html#Images-in-HTML-export or [[info:org#Images%20in%20HTML%20export][info:org#Images in HTML export]]
+  : #+CAPTION: A black cat stalking a spider
+  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right
+  : [[./img/a.jpg]]
+
+#+CAPTION: A black cat stalking a spider
+#+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
+[[./img/a.jpg]]
+
+- http://orgmode.org/worg/org-tutorials/images-and-xhtml-export.html
+  : #+ATTR_HTML: alt="Zoomed image."
+  : #+ATTR_HTML: width="300" style="border:2px solid black;"
+  : #+ATTR_HTML: style="float:left;"
+  : [[image]]
+
+#+ATTR_HTML: alt="Zoomed image."
+#+ATTR_HTML: width="300" style="border:2px solid black;"
+#+ATTR_HTML: style="float:left;"
+[[./img/a.jpg]]
+
+... results in:
+#+BEGIN_EXPORT html
+<div class="figure">
+<p><img src="./img/a.jpg" alt="cat/spider image" title="Action!" align="right" width="300" />
+</p>
+<p><span class="figure-number">Figure 1: </span>A black cat stalking a spider</p>
+</div>
+
+<div class="figure">
+<p><img src="./img/a.jpg" alt="a.jpg" />
+</p>
+</div>
+#+END_EXPORT
+
+Therefore: first version with =:width 300= style works, the latter one not.
+
+*** DONE create additional configuration methods in config.py
+CLOSED: [2017-06-06 Tue 21:24]
+:PROPERTIES:
+:CREATED:  [2017-06-06 Tue 21:24]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-06 Tue 21:24]
+:END:
+
+- [X] parameter for link name, =tsfile= by default
+  - =CUSTOMIZED_IMAGE_LINK_KEY= → "tsfile" (short for "time-stamp file")
+- [X] parameter for location of =files.org_archive=
+  - =MEMACS_FILE_WITH_IMAGE_FILE_INDEX= → "~/org/memacs/files.org_archive"
+- [X] parameter for a folder which holds all images:
+  - =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS= → "~/archive/events_memories/"
+  - in the folder itself or one of its sub-folders
+- [-] +parameter for blog images+ → place images in article folders!
+  - +=BLOG_DIRECTORY_WITH_IMAGES= → "lbimages"+
+
+*** NEXT modify orgparser so that caption and multiple =#+ATTR_HTML:= are kept in a list
+
+- purged with any empty line
+- one caption line and multiple ATTR_HTML lines
+  : #+CAPTION: A black cat stalking a spider
+  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
+
+*** NEXT parse =files.org_archive= (on first usage of a tsfile link?)
+
+- RegEx: [FILENAME] (with brackets!)
+- create global look-up dict: filename -> absolute path (nothing more)
+
+*** NEXT write warning when a unique filename is found with different paths
+
+*** NEXT error if tsfile not found
+
+- probably: re-try alternative path if file was found multiple times
+- re-try with same file extension but shortened file name (in
+  case of added tags)
+
+*** NEXT scale images when height/width is given
+
+- if no scaling is given, use original file
+- use original filename and add, e.g., =-_scaled_to_width_XXXpx= to the basename
+
+*** NEXT place file(s)
+
+- copy file (original or scaled) in article folder
+- link locally (without a path)
+
+*** NEXT write documentation and link it in config.org
+
+Future options:
+- add option =LINK_ORIGINAL_IMAGE= which links original images to scaled ones
+  - both versions are placed in the article folder
+
+*** NEXT create yasnippet file with attr line with drop-downs for common values
+
+- [ ] three standard-sizes?
+  - small = xx em
+  - medium = 50% textwidth
+  - big = textwidth
+
+
+- [ ] add snippet to documentation (Wiki)
 
 ** NEXT Blog entries can not start with a list                                                  :bug:
 :PROPERTIES:
@@ -1042,104 +1203,6 @@ like monthly overview but only for the day
 
 - https://github.com/novoid/lazyblorg/issues/4
 - example: id:2015-05-24-browser-keywords
-
-** NEXT [#A] embed images that are defined by tsfile-statements                          :userstory:
-:PROPERTIES:
-:CREATED:  [2014-01-29 Wed 17:30]
-:END:
-
-- article mentions following:
-: [[tsfile:2014-01-29 foo bar.png]]
-
-- http://orgmode.org/org.html#Images-and-tables
-  : #+CAPTION: This is the caption for the next figure link (or table)
-  : #+NAME:   fig:SED-HR4049
-  : [[./img/a.jpg]]
-
-- http://orgmode.org/org.html#Images-in-HTML-export
-  : #+CAPTION: A black cat stalking a spider
-  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right
-  : [[./img/a.jpg]]
-
-- http://orgmode.org/org.html#Images-in-LaTeX-export
-  :  #+ATTR_LATEX: :width 5cm :options angle=90
-  :  [[./img/sed-hr4049.pdf]]
-  - or:
-  : #+ATTR_LATEX: :float wrap :width 0.38\textwidth :placement
-  : {r}{0.4\textwidth} [[./img/hst.png]]
-
-- open questions
-
-  - [X] how to tell width/height?
-    - http://orgmode.org/worg/org-tutorials/images-and-xhtml-export.html
-      : #+ATTR_HTML: alt="Zoomed image."
-      : #+ATTR_HTML: width="300" style="border:2px solid black;"
-      : #+ATTR_HTML: style="float:left;"
-      : [[image]]
-    - multiple attr-lines per image
-      - RegEx: "#+ATTR_HTML: " followed by one or more "alt=[...]", "width=[...]", "height=[...]", "style=[...]"
-      - alt -> write directly to alt attribute
-      - width/height -> write directly to width/height attribute
-      - style -> write directly to style attribute
-
-  - [ ] create yasnippet file with attr line with drop-downs for
-    common values
-    - [ ] three standard-sizes?
-      - small = xx em
-      - medium = 50% textwidth
-      - big = textwidth
-
-  - [ ] scaling images -> probably future feature instead of here!
-    - if scaled, add its size-identifier to original file name
-      - "2014-01-29 file name.png" -> "42em/2014-01-29 file name - scaled 42em.png"
-      - makes it possible to use same file with different scaling
-        sizes
-
-- procedure
-  1. [ ] additional configuration methods
-     - [ ] parameter for a folder which holds all images
-       - in the folder itself or one of its sub-folders
-     - [ ] parameter for files.org_archive
-     - [ ] both at the same time?
-  2. parse files.org_archive on first usage of tsfile link
-     - RegEx: [FILENAME] (with brackets!)
-     - create global look-up dict: filename -> path
-  3. get file location
-     - add as list element in dict "payload"
-     - this makes multiple paths per item possible!
-  4. error if file not found
-     - probably: re-try alternative path if file was found multiple times
-     - re-try with same file extension but shortened file name (in
-       case of added tags)
-  5. place file(s)
-     - put file in article folder
-     - link locally (relative path)
-
-** NEXT include image files via =lbimg= custom link                                       :userstory:
-:PROPERTIES:
-:CREATED:  [2012-11-05 Mon 10:54]
-:END:
-
-- "lbimg:image.png"
-  - works in Orgmode using custom link to valid folder
-  - lazyblorg recognizes it and translates it to img
-
-- show a fixed maximum width/height image
-  - probably with a magnifying glass and a plus symbol in its lower
-    right corner
-- show the big version when clicking on it
-
-- see Kröner2011 p.140ff for HTML5 and figure/caption
-
-- handle old HTTP-ATTR lines and new Org-mode HTTP attributes
-
-*** TODO research different Org-mode ways of defining including images
-:PROPERTIES:
-:CREATED:  [2012-11-05 Mon 10:55]
-:END:
-
-1. just link a file, do not show image
-2. show the linked image directly
 
 ** NEXT catch all exceptions and create a log entry           :architecture:
 :PROPERTIES:
@@ -1880,6 +1943,35 @@ display: block;
 
 - example: http://www.tbray.org/ongoing/When/200x/2006/04/08/Picture-Frames
   - caution: that's Java
+
+** SOMEDAY include image files via =lbimg= custom link                                   :userstory:
+:PROPERTIES:
+:CREATED:  [2012-11-05 Mon 10:54]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from "NEXT"       [2017-06-05 Mon 16:07]
+:END:
+
+- "lbimg:image.png"
+  - works in Orgmode using custom link to valid folder
+  - lazyblorg recognizes it and translates it to img
+
+- show a fixed maximum width/height image
+  - probably with a magnifying glass and a plus symbol in its lower
+    right corner
+- show the big version when clicking on it
+
+- see Kröner2011 p.140ff for HTML5 and figure/caption
+
+- handle old HTTP-ATTR lines and new Org-mode HTTP attributes
+
+*** TODO research different Org-mode ways of defining including images
+:PROPERTIES:
+:CREATED:  [2012-11-05 Mon 10:55]
+:END:
+
+1. just link a file, do not show image
+2. show the linked image directly
 
 ** SOMEDAY simplify HTML, omit tags
 :PROPERTIES:

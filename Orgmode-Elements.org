@@ -384,6 +384,7 @@ In =config.py= you do have three options to configure related to images:
    - Basically it's a path to a text file (the Memacs index) that holds lines like:
      : ** <2006-01-06 10:16> [[file:/home/user/projects/foobar/2006-01-06 My Document.pdf][2006-01-06 My Document.pdf]]
    - All links to files within the Memacs index are indexed for lazyblorg images as well.
+     - You should exclude the directories with your generated blog data from being indexed by Memacs.
    - Use an empty string to disable the Memacs index for lazyblorg.
 
 3. =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS=

@@ -63,12 +63,12 @@ Already accomplished:
 - Auto-tags
 - lists
 - Pandoc fall-back for unknown Org-mode elements
+- include image files
 
 Next:
 - overview pages (monthly, yearly)
 - more auto-tags
 - internal refactoring (object containing all constants, ...)
-- include image files
 
 * Is there any documentation about the internals of lazyblorg?
 

@@ -3535,3 +3535,352 @@ CLOSED: [2017-06-05 Mon 12:07] SCHEDULED: <2017-06-04 Sun>
 :LOGBOOK:
 - State "DONE"       from "STARTED"    [2017-06-05 Mon 12:07]
 :END:
+
+** DONE embed images that are defined by tsfile-statements [13/13]                        :userstory:
+CLOSED: [2017-06-17 Sat 23:12] SCHEDULED: <2017-06-06 Tue>
+:PROPERTIES:
+:CREATED:  [2014-01-29 Wed 17:30]
+:ARCHIVE_TIME: 2017-06-17 Sat 23:13
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-17 Sat 23:12]
+:END:
+
+New Git branch: "images".
+
+*** Brainstorming/Research
+
+- article mentions following:
+: [[tsfile:2014-01-29 foo bar.png]]
+
+- http://orgmode.org/org.html#Images-and-tables
+  : #+CAPTION: This is the caption for the next figure link (or table)
+  : #+NAME:   fig:SED-HR4049
+  : [[./img/a.jpg]]
+
+- http://orgmode.org/org.html#Images-in-HTML-export or [[info:org#Images%20in%20HTML%20export][info:org#Images in HTML export]]
+  : #+CAPTION: A black cat stalking a spider
+  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
+  : [[./img/a.jpg]]
+
+- http://orgmode.org/org.html#Images-in-LaTeX-export
+  :  #+ATTR_LATEX: :width 5cm :options angle=90
+  :  [[./img/sed-hr4049.pdf]]
+  - or:
+  : #+ATTR_LATEX: :float wrap :width 0.38\textwidth :placement
+  : {r}{0.4\textwidth} [[./img/hst.png]]
+
+- [>] scaling images -> probably future feature instead of here!
+  - if scaled, add its size-identifier to original file name
+    - "2014-01-29 file name.png" -> "42em/2014-01-29 file name - scaled 42em.png" → I had a better idea later on (see below)
+    - makes it possible to use same file with different scaling
+      sizes
+
+*** DONE Format to tell width/height
+
+- http://orgmode.org/worg/org-tutorials/images-and-xhtml-export.html
+  : #+ATTR_HTML: alt="Zoomed image."
+  : #+ATTR_HTML: width="300" style="border:2px solid black;"
+  : #+ATTR_HTML: style="float:left;"
+  : [[image]]
+  - *Does not work* see test in next heading!
+- multiple attr-lines per image
+  - RegEx: "#+ATTR_HTML: " followed by one or more "alt=[...]", "width=[...]", "height=[...]", "style=[...]"
+  - alt -> write directly to alt attribute
+  - width/height -> write directly to width/height attribute
+  - style -> write directly to style attribute
+
+**** DONE test HTML export to clear up format of parameters
+CLOSED: [2017-06-05 Mon 17:28]
+:PROPERTIES:
+:CREATED:  [2017-06-05 Mon 17:23]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-05 Mon 17:28]
+:END:
+
+Why?
+
+- http://orgmode.org/org.html#Images-in-HTML-export or [[info:org#Images%20in%20HTML%20export][info:org#Images in HTML export]]
+  : #+CAPTION: A black cat stalking a spider
+  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right
+  : [[./img/a.jpg]]
+
+#+CAPTION: A black cat stalking a spider
+#+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
+[[./img/a.jpg]]
+
+- http://orgmode.org/worg/org-tutorials/images-and-xhtml-export.html
+  : #+ATTR_HTML: alt="Zoomed image."
+  : #+ATTR_HTML: width="300" style="border:2px solid black;"
+  : #+ATTR_HTML: style="float:left;"
+  : [[image]]
+
+#+ATTR_HTML: alt="Zoomed image."
+#+ATTR_HTML: width="300" style="border:2px solid black;"
+#+ATTR_HTML: style="float:left;"
+[[./img/a.jpg]]
+
+... results in:
+#+BEGIN_EXPORT html
+<div class="figure">
+<p><img src="./img/a.jpg" alt="cat/spider image" title="Action!" align="right" width="300" />
+</p>
+<p><span class="figure-number">Figure 1: </span>A black cat stalking a spider</p>
+</div>
+
+<div class="figure">
+<p><img src="./img/a.jpg" alt="a.jpg" />
+</p>
+</div>
+#+END_EXPORT
+
+Therefore: first version with =:width 300= style works, the latter one not.
+
+*** DONE create additional configuration methods in config.py
+CLOSED: [2017-06-06 Tue 21:24]
+:PROPERTIES:
+:CREATED:  [2017-06-06 Tue 21:24]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-06 Tue 21:24]
+:END:
+
+- [X] parameter for link name, =tsfile= by default
+  - =CUSTOMIZED_IMAGE_LINK_KEY= → "tsfile" (short for "time-stamp file")
+- [X] parameter for location of =files.org_archive=
+  - =MEMACS_FILE_WITH_IMAGE_FILE_INDEX= → "~/org/memacs/files.org_archive"
+- [X] parameter for a folder which holds all images:
+  - =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS= → "~/archive/events_memories/"
+  - in the folder itself or one of its sub-folders
+- [-] +parameter for blog images+ → place images in article folders!
+  - +=BLOG_DIRECTORY_WITH_IMAGES= → "lbimages"+
+
+*** DONE extend orgparser.py so that caption and multiple =#+ATTR_HTML:= are kept in a list
+CLOSED: [2017-06-10 Sat 22:48]
+:PROPERTIES:
+:CREATED:  [2017-06-06 Tue 21:34]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-10 Sat 22:48]
+:END:
+
+- purged with any empty line
+- one caption line and multiple ATTR_HTML lines
+  : #+CAPTION: A black cat stalking a spider
+  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
+
+**** DONE find working RegEx for ATTR_HTML lines
+CLOSED: [2017-06-10 Sat 22:48] SCHEDULED: <2017-06-10 Sat>
+:PROPERTIES:
+:CREATED:  [2017-06-10 Sat 12:23]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-10 Sat 22:48]
+:END:
+
+- https://www.reddit.com/r/regex/comments/6g35zx/python_regex_does_not_match/
+  - [[http://bit.ly/2s0XTl0]]
+  - no answer :-(
+- https://www.reddit.com/r/learnpython/comments/6gemvj/regex_does_only_match_last_occurrence/
+  - my issue was: re.match() vs. re.findall()
+
+^#\+ATTR_HTML:\s+(:(\S+)\s+([^:]+))*$
+
+^#\+ATTR_HTML:(\s+:(([^:]+?)\s+([^:]+)))+$
+
+
+
+#+ATTR_HTML: :width 300 :align right
+#+ATTR_HTML: :width 300
+#+ATTR_HTML: :alt An alternative description image :title This is my title! :align right :width 300
+
+iPython:
+
+t='#+ATTR_HTML: :width 300 :align right'
+re.match(r'^#\+ATTR_HTML:(\s+:[^:]+)+$', t, re.IGNORECASE).groups()
+
+In [9]: re.match(r'^#\+ATTR_HTML:(\s+:([^:]+)\s([^:]+))+$', t, re.IGNORECASE).groups()
+Out[9]: (' :align right', 'align', 'right')
+
+re.match(r'^#\+ATTR_HTML:(\s+:([^:]+)\s([^:]+))+$', '#+ATTR_HTML: :width 300 :align right', re.IGNORECASE).groups()
+
+---------------
+
+working:
+
+: In [28]: t
+: Out[28]: '#+ATTR_HTML: :width 300 :align right'
+:
+: In [29]: re.findall(r':(\w+)\s+([^:]+)', t)
+: Out[29]: [('width', '300 '), ('align', 'right')]
+
+*** DONE extend orgparser.py: parse =CUSTOMIZED_IMAGE_LINK_KEY= links
+CLOSED: [2017-06-10 Sat 23:27]
+:PROPERTIES:
+:CREATED:  [2017-06-06 Tue 21:34]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-10 Sat 23:27]
+:END:
+
+- [X] store together with caption and attr dict
+
+*** DONE htmlizer.py: catch element [cust_link_image]
+CLOSED: [2017-06-10 Sat 23:45]
+:PROPERTIES:
+:CREATED:  [2017-06-10 Sat 23:27]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-10 Sat 23:45]
+:END:
+*** DONE parse =files.org_archive=
+CLOSED: [2017-06-12 Mon 21:05] SCHEDULED: <2017-06-12 Mon>
+:PROPERTIES:
+:CREATED:  [2017-06-12 Mon 01:38]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-12 Mon 21:05]
+:END:
+
+- RegEx: [FILENAME] (with brackets!)
+- create global look-up dict: filename -> absolute path (nothing more)
+
+Example implementation:
+#+BEGIN_SRC python
+        with codecs.open(config.MEMACS_FILE_WITH_IMAGE_FILE_INDEX, encoding='utf-8') as memacs_file_handle:
+            for line in memacs_file_handle:
+                components = re.match(MEMACS_FILE_LINE_REGEX, line)
+                if components:
+                    path, filename = components.groups()
+                    if filename in self.memacs_file_dict.keys():
+                        # there is already an entry for the filename
+                        multiple_entries += 1
+                        message = u'The Memacs file \"' + filename + '\" appears multiple times: ' + path + ' AND ' + self.memacs_file_dict[filename]
+                        #self.logging.warning(message)
+                    else:
+                        # append entry to dict
+                        self.memacs_file_dict[filename] = path
+        self.logging.info(u'Index of Memacs dict holds ' + str(len(self.memacs_file_dict)) + ' entries with ' +
+                          str(multiple_entries) + ' files that were found multiple times')
+#+END_SRC
+
+- 2017-06-12 very poor performance: aborted after almost 2h of runtime for parsing <500.000 file entries
+  - maybe because of the RegEx method?
+  - alternative ideas:
+    1. [X] test a version that ignored multiple entries for a file (thus omitting the time-consuming check)
+       - performs well!
+    2. [ ] find a solution without RegEx
+    3. [ ] check if performance of dict is the culprit and choose a different data type
+    4. [ ] Memacs generates an optional dict in a pickle file which lazyblorg is re-using
+       - in: [[file:~/src/memacs/memacs/filenametimestamps.py]] → =def __write_file(self, file, link, timestamp):=
+    5. [ ] rely on DIR method only (without Memacs)
+
+*** CANCELLED write warning when a unique filename is found with different paths
+CLOSED: [2017-06-12 Mon 21:04]
+:PROPERTIES:
+:CREATED:  [2017-06-12 Mon 21:04]
+:END:
+:LOGBOOK:
+- State "CANCELLED"  from "NEXT"       [2017-06-12 Mon 21:04] \\
+  can't be done without losing fast performance
+:END:
+*** DONE error if tsfile not found
+CLOSED: [2017-06-12 Mon 21:04]
+:PROPERTIES:
+:CREATED:  [2017-06-12 Mon 21:04]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-12 Mon 21:04]
+:END:
+
+- probably: re-try alternative path if file was found multiple times
+- re-try with same file extension but shortened file name (in
+  case of added tags)
+
+*** DONE place file(s)
+CLOSED: [2017-06-17 Sat 20:30] SCHEDULED: <2017-06-17 Sat>
+:PROPERTIES:
+:CREATED:  [2017-06-12 Mon 21:05]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-17 Sat 20:30]
+- Rescheduled from "[2017-06-16 Fri]" on [2017-06-17 Sat 08:48]
+- Rescheduled from "[2017-06-15 Thu]" on [2017-06-15 Thu 22:52]
+- Rescheduled from "[2017-06-12 Mon]" on [2017-06-12 Mon 21:06]
+:END:
+
+- copy file (original or scaled) in article folder
+- link locally (without a path)
+
+----------
+
+- [X] Hen/egg issue: =self.locate_and_place_cust_link_image(filename, attributes)= wants to copy file before folder exists (most probably)
+  - [X] analyze issue: when will the folder be created?
+  - [X] find possible solution
+    + store files to be copied in list and copy later-on?
+
+*** DONE extend htmlizer to include images with optional caption and parameters
+CLOSED: [2017-06-17 Sat 20:30] SCHEDULED: <2017-06-17 Sat>
+:PROPERTIES:
+:CREATED:  [2017-06-08 Thu 22:13]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2017-06-17 Sat 20:30]
+- Rescheduled from "[2017-06-16 Fri]" on [2017-06-17 Sat 08:48]
+- Rescheduled from "[2017-06-15 Thu]" on [2017-06-15 Thu 22:52]
+:END:
+
+- [X] find out how HTML5 caption tags look like
+  - [X] locate within HTML5 book
+
+*** DONE scale images when height/width is given
+CLOSED: [2017-06-17 Sat 22:48]
+:PROPERTIES:
+:CREATED:  [2017-06-17 Sat 22:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-17 Sat 22:48]
+:END:
+
+- if no scaling is given, use original file
+- use original filename and add, e.g., =-_scaled_to_width_XXXpx= to the basename
+
+*** DONE write documentation and link it in config.org
+CLOSED: [2017-06-17 Sat 22:48]
+:PROPERTIES:
+:CREATED:  [2017-06-17 Sat 22:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-17 Sat 22:48]
+:END:
+
+Future options:
+- add option =LINK_ORIGINAL_IMAGE= which links original images to scaled ones
+  - both versions are placed in the article folder
+  - [ ] move to Roadmap as separate issue
+
+- only last CAPTION is used
+- one or multiple ATTR lines are parsed
+- followed by exactly one =CUSTOMIZED_IMAGE_LINK_KEY= link
+- add data structure to Wiki
+
+*** DONE create yasnippet file with attr line with drop-downs for common values
+CLOSED: [2017-06-17 Sat 23:12]
+:PROPERTIES:
+:CREATED:  [2017-06-17 Sat 23:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-17 Sat 23:12]
+:END:
+
+- [X] three standard-sizes?
+  - small = xx em
+  - medium = 50% textwidth
+  - big = textwidth
+
+- [X] add snippet to documentation (Wiki)

@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-06 21:32:37 vk>
+# Time-stamp: <2017-06-17 23:13:04 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -84,7 +84,7 @@ Sorting by attribute of a class:
 CLOSED: [2013-08-20 Tue 14:44]
 :PROPERTIES:
 :CREATED:  [2012-11-06 Tue]
-:ID: 2012-11-06-ago-generating
+:ID:       2012-11-06-ago-generating
 :END:
 :LOGBOOK:
 - State "DONE"       from "TODO"       [2013-08-20 Tue 14:44]
@@ -250,10 +250,10 @@ CLOSED: [2017-01-02 Mon 16:55]
 - Idea:
   - size of tag :: number of occurrences
   - contrast of tag colour :: last menioning of tag
-    - light gray: every tag that was not mentioned in the recent two years
-    - several steps of grayiness/black from two years until now (or
-      most recent blog article)
-    - [ ] need for a legend?
+       - light gray: every tag that was not mentioned in the recent two years
+       - several steps of grayiness/black from two years until now (or
+	 most recent blog article)
+       - [ ] need for a legend?
 
 #+BEGIN_SRC python :results output
 COUNT_SIZES = range(1, 7) # requires 0..6 size-X definitions in CSS
@@ -309,7 +309,7 @@ for currenttag in sorted(TAGS):
 
 *** HTML-tag-cloud according to http://stackoverflow.com/questions/3180779/html-tag-cloud-in-python
 :PROPERTIES:
-:ID: 2017-01-02-html-tag-cloud
+:ID:       2017-01-02-html-tag-cloud
 :CREATED:  [2017-01-02 Mon 16:56]
 :END:
 
@@ -355,174 +355,21 @@ for tag, count in TAGS.items():
 : <a href="tag-cloud" class="size-0">tag-cloud</a>
 
 That's all. No need for a library ;-)
-** STARTED embed images that are defined by tsfile-statements [2/10]                      :userstory:
-SCHEDULED: <2017-06-06 Tue>
-:PROPERTIES:
-:CREATED:  [2014-01-29 Wed 17:30]
-:END:
-
-New Git branch: "images".
-
-*** Brainstorming/Research
-
-- article mentions following:
-: [[tsfile:2014-01-29 foo bar.png]]
-
-- http://orgmode.org/org.html#Images-and-tables
-  : #+CAPTION: This is the caption for the next figure link (or table)
-  : #+NAME:   fig:SED-HR4049
-  : [[./img/a.jpg]]
-
-- http://orgmode.org/org.html#Images-in-HTML-export or [[info:org#Images%20in%20HTML%20export][info:org#Images in HTML export]]
-  : #+CAPTION: A black cat stalking a spider
-  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
-  : [[./img/a.jpg]]
-
-- http://orgmode.org/org.html#Images-in-LaTeX-export
-  :  #+ATTR_LATEX: :width 5cm :options angle=90
-  :  [[./img/sed-hr4049.pdf]]
-  - or:
-  : #+ATTR_LATEX: :float wrap :width 0.38\textwidth :placement
-  : {r}{0.4\textwidth} [[./img/hst.png]]
-
-- [>] scaling images -> probably future feature instead of here!
-  - if scaled, add its size-identifier to original file name
-    - "2014-01-29 file name.png" -> "42em/2014-01-29 file name - scaled 42em.png" → I had a better idea later on (see below)
-    - makes it possible to use same file with different scaling
-      sizes
-
-*** DONE Format to tell width/height
-
-- http://orgmode.org/worg/org-tutorials/images-and-xhtml-export.html
-  : #+ATTR_HTML: alt="Zoomed image."
-  : #+ATTR_HTML: width="300" style="border:2px solid black;"
-  : #+ATTR_HTML: style="float:left;"
-  : [[image]]
-  - *Does not work* see test in next heading!
-- multiple attr-lines per image
-  - RegEx: "#+ATTR_HTML: " followed by one or more "alt=[...]", "width=[...]", "height=[...]", "style=[...]"
-  - alt -> write directly to alt attribute
-  - width/height -> write directly to width/height attribute
-  - style -> write directly to style attribute
-
-**** DONE test HTML export to clear up format of parameters
-CLOSED: [2017-06-05 Mon 17:28]
-:PROPERTIES:
-:CREATED:  [2017-06-05 Mon 17:23]
-:END:
-:LOGBOOK:
-- State "DONE"       from "NEXT"       [2017-06-05 Mon 17:28]
-:END:
-
-Why?
-
-- http://orgmode.org/org.html#Images-in-HTML-export or [[info:org#Images%20in%20HTML%20export][info:org#Images in HTML export]]
-  : #+CAPTION: A black cat stalking a spider
-  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right
-  : [[./img/a.jpg]]
-
-#+CAPTION: A black cat stalking a spider
-#+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
-[[./img/a.jpg]]
-
-- http://orgmode.org/worg/org-tutorials/images-and-xhtml-export.html
-  : #+ATTR_HTML: alt="Zoomed image."
-  : #+ATTR_HTML: width="300" style="border:2px solid black;"
-  : #+ATTR_HTML: style="float:left;"
-  : [[image]]
-
-#+ATTR_HTML: alt="Zoomed image."
-#+ATTR_HTML: width="300" style="border:2px solid black;"
-#+ATTR_HTML: style="float:left;"
-[[./img/a.jpg]]
-
-... results in:
-#+BEGIN_EXPORT html
-<div class="figure">
-<p><img src="./img/a.jpg" alt="cat/spider image" title="Action!" align="right" width="300" />
-</p>
-<p><span class="figure-number">Figure 1: </span>A black cat stalking a spider</p>
-</div>
-
-<div class="figure">
-<p><img src="./img/a.jpg" alt="a.jpg" />
-</p>
-</div>
-#+END_EXPORT
-
-Therefore: first version with =:width 300= style works, the latter one not.
-
-*** DONE create additional configuration methods in config.py
-CLOSED: [2017-06-06 Tue 21:24]
-:PROPERTIES:
-:CREATED:  [2017-06-06 Tue 21:24]
-:END:
-:LOGBOOK:
-- State "DONE"       from "NEXT"       [2017-06-06 Tue 21:24]
-:END:
-
-- [X] parameter for link name, =tsfile= by default
-  - =CUSTOMIZED_IMAGE_LINK_KEY= → "tsfile" (short for "time-stamp file")
-- [X] parameter for location of =files.org_archive=
-  - =MEMACS_FILE_WITH_IMAGE_FILE_INDEX= → "~/org/memacs/files.org_archive"
-- [X] parameter for a folder which holds all images:
-  - =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS= → "~/archive/events_memories/"
-  - in the folder itself or one of its sub-folders
-- [-] +parameter for blog images+ → place images in article folders!
-  - +=BLOG_DIRECTORY_WITH_IMAGES= → "lbimages"+
-
-*** NEXT modify orgparser so that caption and multiple =#+ATTR_HTML:= are kept in a list
-
-- purged with any empty line
-- one caption line and multiple ATTR_HTML lines
-  : #+CAPTION: A black cat stalking a spider
-  : #+ATTR_HTML: :alt cat/spider image :title Action! :align right :width 300
-
-*** NEXT parse =files.org_archive= (on first usage of a tsfile link?)
-
-- RegEx: [FILENAME] (with brackets!)
-- create global look-up dict: filename -> absolute path (nothing more)
-
-*** NEXT write warning when a unique filename is found with different paths
-
-*** NEXT error if tsfile not found
-
-- probably: re-try alternative path if file was found multiple times
-- re-try with same file extension but shortened file name (in
-  case of added tags)
-
-*** NEXT scale images when height/width is given
-
-- if no scaling is given, use original file
-- use original filename and add, e.g., =-_scaled_to_width_XXXpx= to the basename
-
-*** NEXT place file(s)
-
-- copy file (original or scaled) in article folder
-- link locally (without a path)
-
-*** NEXT write documentation and link it in config.org
-
-Future options:
-- add option =LINK_ORIGINAL_IMAGE= which links original images to scaled ones
-  - both versions are placed in the article folder
-
-*** NEXT create yasnippet file with attr line with drop-downs for common values
-
-- [ ] three standard-sizes?
-  - small = xx em
-  - medium = 50% textwidth
-  - big = textwidth
-
-
-- [ ] add snippet to documentation (Wiki)
-
 ** NEXT Blog entries can not start with a list                                                  :bug:
 :PROPERTIES:
 :CREATED:  [2017-04-23 Sun 12:49]
 :END:
 
 - https://github.com/novoid/lazyblorg/issues/10
+
+** NEXT Add link to Internet Archive in footer                                            :userstory:
+:PROPERTIES:
+:CREATED:  [2017-06-15 Thu 23:05]
+:END:
+
+- Example: http://karl-voit.at/apps-I-am-using/
+  - https://web.archive.org/web/*/karl-voit.at/apps-I-am-using/
+    (=http://= is optional)
 
 ** NEXT generate tagtrees of level 2 (and more)
 :PROPERTIES:
@@ -571,11 +418,10 @@ tagstore > store.py
             recursive_list.remove(tag)
             self.__build_store_navigation(link_name, recursive_list, current_path + "/" + tag)
 #+END_SRC
-
 ** NEXT blog-format.org: explain all replacement strings at top                           :userstory:
-   :PROPERTIES:
-   :CREATED:  [2016-11-16 Wed 23:23]
-   :END:
+:PROPERTIES:
+:CREATED:  [2016-11-16 Wed 23:23]
+:END:
 ** NEXT [#C] remove orgmode-id from entry-page-header                                           :bug:
 :PROPERTIES:
 :CREATED:  [2017-01-03 Tue 12:11]
@@ -584,17 +430,17 @@ tagstore > store.py
 It holds a random ID. No need for the orgmode-id on the entry page.
 
 ** NEXT fix generating publishing time for empty tag pages                                      :bug:
-   :PROPERTIES:
-   :CREATED:  [2016-11-13 Sun 20:52]
-   :END:
+:PROPERTIES:
+:CREATED:  [2016-11-13 Sun 20:52]
+:END:
 ** NEXT orgparser: refactor so that spaces before drawer lines are OK                    :userstory:
 :PROPERTIES:
 :CREATED:  [2016-11-15 Tue 14:12]
 :END:
 ** NEXT link autotag pages                                                                :userstory:
-   :PROPERTIES:
-   :CREATED:  [2016-11-06 Sun 19:47]
-   :END:
+:PROPERTIES:
+:CREATED:  [2016-11-06 Sun 19:47]
+:END:
 
 "language:english" should point to tag page of "language" (and not "language:english")
 
@@ -786,7 +632,7 @@ CLOSED: [2015-06-27 Sat 19:06] SCHEDULED: <2015-06-27 Sat>
 
 ** NEXT add "estimated time to read" at top (+ autotag?)
 :PROPERTIES:
-:ID: autotag-estimated-time-to-read
+:ID:       autotag-estimated-time-to-read
 :CREATED:  [2016-05-25 Wed 12:57]
 :END:
 
@@ -918,10 +764,10 @@ CLOSED: [2015-06-27 Sat 19:06] SCHEDULED: <2015-06-27 Sat>
 :END:
 
 - contrast of tag colour :: last menioning of tag
-  - light gray: every tag that was not mentioned in the recent two years
-  - several steps of grayiness/black from two years until now (or
-    most recent blog article)
-  - [ ] need for a legend?
+     - light gray: every tag that was not mentioned in the recent two years
+     - several steps of grayiness/black from two years until now (or
+       most recent blog article)
+     - [ ] need for a legend?
 
 - [ ] implement "taglist_with_update_date(create/update)"
 ** SOMEDAY switch to Bootstrap CSS/HTML framework                                     :architecture:
@@ -1054,15 +900,15 @@ on https://karl-voit.at/2014/03/25/xdu
 
 ** NEXT selected tag-based feeds (english, german, bicycle,...)
 :PROPERTIES:
-:ID: 2016-05-22-tag-feeds
+:ID:       2016-05-22-tag-feeds
 :CREATED:  [2016-05-22 Sun 18:57]
 :END:
 
 ** NEXT create pull-request on https://github.com/hober/planet.emacsen.org/ for my emacs/english feed
 SCHEDULED: <2017-03-08 Wed>
 :PROPERTIES:
-:BLOCKER: 2016-05-22-tag-feeds
-:CREATED: [2015-11-13 Fri 07:20]
+:BLOCKER:  2016-05-22-tag-feeds
+:CREATED:  [2015-11-13 Fri 07:20]
 :END:
 :LOGBOOK:
 - Rescheduled from "[2016-05-22 Sun]" on [2016-05-22 Sun 18:58]
@@ -1309,7 +1155,7 @@ see also id:2012-11-06-ago-generating
 ** STARTED auto-tag entries [0/3]                                                         :userstory:
 :PROPERTIES:
 :CREATED:  [2012-11-11 Sun 13:43]
-:ID: 2012-11-11-autotags
+:ID:       2012-11-11-autotags
 :END:
 
 - auto-tags are visually separated from manual tags to make it clear
@@ -1325,7 +1171,7 @@ see also id:2012-11-06-ago-generating
   - [ ] feeds/lazyblorg-english.*
 
 *** DONE Language                                                                 :autotag_languages:
-    CLOSED: [2016-11-16 Wed 22:08]
+CLOSED: [2016-11-16 Wed 22:08]
 :PROPERTIES:
 :CREATED:  [2012-11-11 Sun 13:44]
 :ORDERED:  t
@@ -1361,7 +1207,7 @@ CLOSED: [2015-05-06 Wed 11:26]
       testFuncNew()
 #+END_SRC
 
-  - [ ] return percentage of stopwords for list of known languages
+- [ ] return percentage of stopwords for list of known languages
 
 **** DONE install and test nltk.corpus
 CLOSED: [2015-05-09 Sat 10:42] SCHEDULED: <2015-05-09 Sat>
@@ -1874,9 +1720,9 @@ compare: id:autotag-estimated-time-to-read
   where WTWN-series is described in general.
 
 *** STARTED implement: display auto-tags (differently)
-    :PROPERTIES:
-    :CREATED:  [2015-05-06 Wed 11:27]
-    :END:
+:PROPERTIES:
+:CREATED:  [2015-05-06 Wed 11:27]
+:END:
 :LOGBOOK:
 - Not scheduled, was "<2015-05-09 Sat>" on [2015-05-09 Sat 22:49]
 :END:
@@ -2130,14 +1976,14 @@ run" to "delete and re-generate only necessary entries/pages"
 
 For optimizing performance and RAM usage: use *two parsing processes*:
 
-  1. find new or updated articles
-     - parse for used ID-links
-     - collect and store metadata of these (everything except content)
-     - print out warnings for all IDs that are broken links
-     - create creative 404-page for all broken links in the meantime
+1. find new or updated articles
+   - parse for used ID-links
+   - collect and store metadata of these (everything except content)
+   - print out warnings for all IDs that are broken links
+   - create creative 404-page for all broken links in the meantime
 
-  2. parse everything again and store only new or updated article contents
-     - match with ID-links
+2. parse everything again and store only new or updated article contents
+   - match with ID-links
 ** SOMEDAY [#C] do not parse HTML template file if unchanged  :architecture:
 :PROPERTIES:
 :CREATED:  [2013-08-26 Mon 19:41]
@@ -2161,54 +2007,54 @@ For optimizing performance and RAM usage: use *two parsing processes*:
 - [ ] migrate delicious private field to private tag
 
 ** SOMEDAY test alternative methods to generate ATOM feeds
-   :PROPERTIES:
-   :CREATED:  [2016-11-06 Sun 17:44]
-   :END:
-   :LOGBOOK:
-   - State "SOMEDAY"    from              [2016-11-06 Sun 17:44]
-   :END:
+:PROPERTIES:
+:CREATED:  [2016-11-06 Sun 17:44]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from              [2016-11-06 Sun 17:44]
+:END:
 
 - [ ] test cgi.escape http://stackoverflow.com/questions/1061697/whats-the-easiest-way-to-escape-html-in-python
   - escapes <, >, and &
-      #+BEGIN_QUOTE
-      [[http://docs.python.org/library/cgi.html#cgi.escape][cgi.escape]] is fine. It escapes:
+    #+BEGIN_QUOTE
+    [[http://docs.python.org/library/cgi.html#cgi.escape][cgi.escape]] is fine. It escapes:
 
-          < to &lt;
-          > to &gt;
-          & to &amp;
+    < to &lt;
+    > to &gt;
+    & to &amp;
 
-      That is enough for all HTML.
+    That is enough for all HTML.
 
-      EDIT: If you have non-ascii chars you also want to escape, for
-      inclusion in another encoded document that uses a different
-      encoding, like Craig says, just use:
+    EDIT: If you have non-ascii chars you also want to escape, for
+    inclusion in another encoded document that uses a different
+    encoding, like Craig says, just use:
 
-      #+BEGIN_SRC python
+    #+BEGIN_SRC python
       data.encode('ascii', 'xmlcharrefreplace')
-      #+END_SRC
+    #+END_SRC
 
-      Don't forget to decode data to unicode first, using whatever
-      encoding it was encoded.
+    Don't forget to decode data to unicode first, using whatever
+    encoding it was encoded.
 
-      However in my experience that kind of encoding is useless if you
-      just work with unicode all the time from start. Just encode at the
-      end to the encoding specified in the document header (utf-8 for
-      maximum compatibility).
+    However in my experience that kind of encoding is useless if you
+    just work with unicode all the time from start. Just encode at the
+    end to the encoding specified in the document header (utf-8 for
+    maximum compatibility).
 
-      Example:
+    Example:
 
-      >>> cgi.escape(u'<a>bá</a>').encode('ascii', 'xmlcharrefreplace')
-      '&lt;a&gt;b&#225;&lt;/a&gt;
+    >>> cgi.escape(u'<a>bá</a>').encode('ascii', 'xmlcharrefreplace')
+    '&lt;a&gt;b&#225;&lt;/a&gt;
 
-      Also worth of note (thanks Greg) is the extra quote parameter
-      cgi.escape takes. With it set to True, cgi.escape also escapes
-      double quote chars (") so you can use the resulting value in a
-      XML/HTML attribute.
+    Also worth of note (thanks Greg) is the extra quote parameter
+    cgi.escape takes. With it set to True, cgi.escape also escapes
+    double quote chars (") so you can use the resulting value in a
+    XML/HTML attribute.
 
-      EDIT: Note that cgi.escape has been deprecated in Python 3.2 in
-      favor of [[http://docs.python.org/3/library/html.html#html.escape][html.escape]], which does the same except that quote
-      defaults to True.
-      #+END_QUOTE
+    EDIT: Note that cgi.escape has been deprecated in Python 3.2 in
+    favor of [[http://docs.python.org/3/library/html.html#html.escape][html.escape]], which does the same except that quote
+    defaults to True.
+    #+END_QUOTE
 
 - Debian/Python-modules to generate feed altogether (outsourcing feed generation)
   - python-feedgenerator: https://github.com/dmdm/feedgenerator-py3k

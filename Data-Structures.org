@@ -26,13 +26,12 @@ id:implemented-org-elements (above) FIXXME
      'latestupdateTS': datetime,                                ## most current time-stamp that changed (or overwrote) heading to DONE
      'firstpublishTS': datetime,                                ## oldest time-stamp that changed heading to DONE
      'created': datetime,
-     'content': [ ['par', u'This is the Org-mode content'],    ## 'par: paragraph containing anything that is not defined like tables, ...
+     'content': [ ['par', u'This is the Org-mode content'],     ## 'par: paragraph containing anything that is not defined like tables, ...
                   '\n',    ## change of paragraph
                   ['heading', {'level': 3, 'title': u'Another aspect'}],
                   ['html-block', 'its name or None', [u'first line', u'second line', u'', u'last line']],
                   ['list-itemize', [u'first line', u'second line']],
-                  ['table', u'followed by this table data'],         #FIXXME: table syntax
-                  ['image', u'followed by this image']               #FIXXME: image syntax
+                  ['cust_link_image', u'2017-03-11T18.29.20 Stars.jpg', {u'width': u'300', u'alt': u'Stars in a Tree', u'align': u'right'}]
                 ]                                                    #FIXXME: further elements
   } ]
 #+END_SRC

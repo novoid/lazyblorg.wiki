@@ -356,6 +356,174 @@ Comment lines start with a hash character followed by at least one space
 They are ignored by the parser and therefore omitted in the resulting
 article.
 
+* Images
+
+First: you can embed image files hosted on the web via HTML snippets such as:
+
+: #+BEGIN_EXPORT html
+: <img src="http://example.com/images/Joshua_Tree.jpg" alt="A beautiful tree" />
+: #+END_EXPORT
+
+Following chapter describes your possibilities to embed image files
+that are located on your computer and which should get copied and
+published with your blog data as well.
+
+** Configuration
+
+In =config.py= you do have three options to configure related to images:
+
+1. =CUSTOMIZED_IMAGE_LINK_KEY = 'tsfile'=
+   - =tsfile= is short for "time-stamp filename".
+   - Here, you can define the name of [[https://www.gnu.org/software/emacs/manual/html_node/org/Link-abbreviations.html][the Org-mode link]] that links to image files that are indexed below.
+   - Read [[http://karl-voit.at/managing-digital-photographs/][this article]] if you want to learn about my tsfile method.
+   - Look up [[https://github.com/novoid/dot-emacs/blob/master/config.org#handling-tsfile-links-memacs][my Emacs configuration to handle =tsfile:= links]].
+   - An empty string disables including image files
+
+2. =MEMACS_FILE_WITH_IMAGE_FILE_INDEX = os.path.join(os.path.expanduser("~"), "org", "memacs", "files.org_archive")=
+   - Read [[https://github.com/novoid/Memacs][the Memacs readme]] to learn about Memacs and its [[https://github.com/novoid/Memacs/blob/master/docs/memacs_filenametimestamps.org][filenametimestamps module]].
+   - Basically it's a text file that holds lines like:
+     : ** <2006-01-06 10:16> [[file:/home/user/projects/foobar/2006-01-06 My Document.pdf][2006-01-06 My Document.pdf]]
+   - All links to files within the Memacs index are indexed for lazyblorg images as well.
+   - Use an empty string to disable the Memacs index for lazyblorg.
+
+
+3. =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS = "testdata/testimages"=
+   - This is the good old-fashioned method: put in a relative or an
+     absolute path to a directory. This directory and all of its
+     sub-directories are traversed and all filenames are indexed for lazyblorg images.
+   - Use an empty string to disable including images via traversing the file system.
+
+So if you want to embed image files, you must configure
+=CUSTOMIZED_IMAGE_LINK_KEY= and at least one of the other options
+(Memacs and/or directory traversal) as well.
+
+** Embedding Image Files
+
+You have may different choices on how to embed image files in a blog
+article of yours.
+
+The simplest one:
+
+: [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg]]
+
+As you can see, you don't have to cope with the directory, where the
+image file is located. Using the Memacs and/or the file traversal
+method, image files are located and copied independent of their
+current location.
+
+This is quite handy when image files are moved between different
+directories or directories are renamed on the way.
+
+On the downside, you get random results when using the very same file
+name for different image files. However, I tend to classify this as an
+edge-case.
+
+Of course, you can use your Org-mode link description as usual:
+
+: [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][This photo of stars at night is awesome]]
+
+The description =This photo of stars at night is awesome= gets the
+HTML caption of the image in the blog.
+
+But hey, there so much more: You can use the =#+CAPTION:= feature as
+well. This will supersede the Org-mode link description. Parameters
+within =#+ATTR_HTML:= can be used to define =alt= text, alignment, or
+the width of an image:
+
+: #+CAPTION: Some beautiful stars in a tree
+: #+ATTR_HTML: :alt Stars in a Tree :align right :width 300
+: [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][This description is superseded by the CAPTION line]]
+
+This results in HTML code like following:
+
+: <figure class="image-right">
+: <img src="2017-03-11T18.29.21 Stars at night -- mytag - scaled width 300.jpg" alt="Stars in a Tree" width="300" />
+: <figcaption>Some beautiful stars in a tree<figcaption/>
+: </figure>
+
+As you can see, when using the =width= attribute, the resulting image
+is also scaled to this width in order to maximize transmission speed
+and browser performance. Currently, there is only support for defining
+the width and not the height.
+
+You can use multiple =ATTR_HTML= lines to define multiple parameters
+in multiple lines:
+
+: #+CAPTION: This is going to be the caption
+: #+ATTR_HTML: :alt This is going to be the alt parameter of the img tag
+: #+ATTR_HTML: :title The title (like all other "unknown" attributes) is ignored
+: #+ATTR_HTML: :align right :width 300
+: [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][Remember, if there is an CAPTION, this title gets ignored]]
+
+Currently, lazyblorg supports following alignment parameters:
+
+- =:align left=
+  - left-aligned image, nothing on the right hand side
+- =:align right=
+  - right-aligned image, nothing on the left hand side
+- =:align center=
+  - centered image, nothing on the right or left of it
+  - This is *the default alignment* if there is no =align= parameter found.
+- =:align float-left=
+  - left-aligned image where the follow-up paragraph floats around the image
+- =:align float-right=
+  - right-aligned image where the follow-up paragraph floats around the image
+
+Be careful with the =float-= options: be sure to follow-up those
+images with paragraphs that contain enough text to float until the
+bottom of the image. Otherwise, there could be overlapping page
+elements.
+
+** Smart Image File Search
+
+If you do use [[http://karl-voit.at/managing-digital-photographs/][a similar image management method to mine]], you might
+face following situation as well. You have taken a great photograph
+and renamed it =2017-03-11T18.29.21 Stars at night.jpg= which is a
+reasonable choice.
+
+You're embedding this photograph in a blog article:
+
+: [[tsfile:2017-03-11T18.29.21 Stars at night.jpg][What a beautiful night]]
+
+A few weeks later, you decide to add some tags to the files from the
+recent photo sessions. During this task, the image file from your blog
+post gets renamed and now has a filetag such as: =2017-03-11T18.29.21 Stars at night -- tree night springbreak.jpg=
+
+Normally, this would result in a broken link in your lazyblorg blog
+article. But lazyblorg is not normal: I've implemented an algorithm
+that detects that the file starts with [[http://karl-voit.at/managing-digital-photographs/][an adapted ISO time-stamp]]: =2017-03-11T18.29.21=.
+
+If there is another unique filename that starts with the very same
+time-stamp, this file is assumed to be the same image file as stated
+in the Org-mode source of the blog article. In this case, lazyblorg
+prints out a warning in the logs and uses this image file instead of
+the broken filename.
+
+Isn't this great? I'm loving it!
+
+** Easy Embedding Images with Yasnippet
+
+If you are as lazy as I am (at least you're using a blog software that
+contains the word «lazy» in its name!) you won't type all those things
+on your own.
+
+I'm sure you already know [[https://github.com/joaotavora/yasnippet][yasnippet]] and its virtues.
+
+In this case, a snippet might look like following:
+
+: # name : ATTR_HTML block with CAPTION for lazyblorg images
+: # --
+: #+CAPTION: ${3:caption}
+: #+ATTR_HTML: :alt ${4:alterantive-text for the image}
+: #+ATTR_HTML: :align ${5:$$(yas-choose-value '("left" "center" "right" "float-left" "float-right"))} :width ${6:width in pixel}
+: [[tsfile:$1][: ${2:$$(unless yas-modified-p
+:  (let ((field (nth 0 (yas--snippet-fields (first (yas--snippets-at-point))))))
+:    (concat (buffer-substring (yas--field-start field) (yas--field-end field)))))}]] $0
+
+It asks you for all parameters and generates a perfectly fine result
+for your blog article.
+
+Enjoy.
 
 * Org-Mode Elements and Their Placeholders
 :PROPERTIES:

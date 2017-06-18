@@ -1,0 +1,10 @@
+[[file:Orgmode-Elements.org][Orgmode Elements]] > Horizontal Rulers
+
+--------------
+
+[[http://orgmode.org/manual/Horizontal-rules.html][Org-mode horizontal rules]] consists of at least five minus characters
+=-= followed only by optional whitespace characters.
+
+Like the first sub-heading, horizontal rulers do separate the teaser
+part of an article from the rest of it. Teasers are shown on the entry
+page as well as in the teaser-only feed.

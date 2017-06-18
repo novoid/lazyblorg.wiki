@@ -1,0 +1,12 @@
+[[file:Orgmode-Elements.org][Orgmode Elements]] > Comments
+
+--------------
+
+* Comment Lines
+
+Comment lines start with a hash character followed by at least one space
+
+: # This is an example
+
+They are ignored by the parser and therefore omitted in the resulting
+article.

@@ -1,0 +1,11 @@
+[[file:Orgmode-Elements.org][Orgmode Elements]] > Paragraphs
+
+--------------
+
+If the parser is in the state where it is looking for content and this
+content is not a drawer, horizontal ruler, empty line, block, colon
+block, table, heading or list, it is classified as a plain paragraph.
+
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          | x       | x       | x           | x              |        | =#PAR-CONTENT#=    |

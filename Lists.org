@@ -1,0 +1,21 @@
+[[file:Orgmode-Elements.org][Orgmode Elements]] > Lists
+
+--------------
+
+So far, only a sub-set of the [[http://orgmode.org/manual/Plain-lists.html][Org-mode plain lists]] are supported:
+
+The very first list item must not be intended.
+
+Lists are recognized with =-=, or =+=, or any number followed by a
+dot, followed by a space character, an optional checkbox (=[ ]= filled
+with one arbitrary character) and text.
+
+Currently, blog articles must not start with a list. See [[https://github.com/novoid/lazyblorg/issues/10][this issue]].
+Also, a blog article must not end with a list. See [[https://github.com/novoid/lazyblorg/issues/4][this issue]].
+
+Lists must not be interrupted by empty lines: an empty line ends the
+current list.
+
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+| x          | x       | x       | x           | x              |        | =#CONTENT#=        |

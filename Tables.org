@@ -1,0 +1,16 @@
+[[file:Orgmode-Elements.org][Orgmode Elements]] > Tables
+
+--------------
+
+[[http://orgmode.org/manual/Tables.html#Tables][Tables]] must not be indented. They consist of lines that start with a
+=|= character.
+
+Table formulas are ignored and therefore omitted.
+
+Tables are HTMLized via pandoc.
+
+Tables do miss some sanitizing:
+
+| HTML chars | Int. L. | Ext. L. | Text Format | URL Ampersands | Pandoc | Templates involved |
+|------------+---------+---------+-------------+----------------+--------+--------------------|
+|            | x       |         |             |                | x      |                    |

@@ -9,7 +9,8 @@ For *users of lazyblorg*:
 
 - [[file:Page-Types.org][Page Types]] - the five different types of pages of a lazyblorg blog
   - a definitive *must-read*
-- [[file:Orgmode-Elements.org][Orgmode Elements]] - what Org-mode syntax elements you can use in lazyblorg
+- [[file:Orgmode-Elements.org][Orgmode Elements]] - what Org-mode syntax elements you can use in
+  lazyblorg and how they differ from Org-mode syntax
   - most probably a *must-read*
 - [[file:FAQs.org][FAQs]] - frequently asked questions
 - [[file:Roadmap.org][Roadmap]] - what will be developed in the future

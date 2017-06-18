@@ -1,0 +1,38 @@
+[[file:Page-Types.org][Page Types]] > Tag Pages
+
+-----------------------
+
+[[http://karl-voit.at/2016/11/13/lazyblorg-tag-pages/][Tag pages are a specialty of lazyblorg]]. Unlike other systems,
+lazyblorg embraces tags as very important classification
+meta-data. When I am using a tag, I associate a specific context
+with it. This specific context is highly subjective unless I
+explain it to you. Tag pages are my explanation, what I do mean
+by using a certain tag. In the future, tags of temporal pages are
+automatically linked to (existing) tag pages describing each tag.
+
+Hence: tag pages are like persistent pages which describe a
+certain tag.
+
+URLs are like ~http://example.com/tags/mytag/~
+
+- criteria
+  1. blog article heading is one single word: the tag
+  2. status is =DONE=
+  3. tag: ~blog~
+  4. tag: ~lb_tags~
+  5. =:ID:= property set
+  6. =:LOGBOOK:= contains a state change time-stamp to =DONE=
+
+Minimal example:
+
+: ** DONE lazyblorg                               :blog:lb_tags:
+: CLOSED: [2016-11-01 Tue 00:28]
+: :PROPERTIES:
+: :ID: tags-lazyblorg
+: :CREATED:  [2016-11-01 Tue 00:19]
+: :END:
+: :LOGBOOK:
+: - State "DONE"       from "NEXT"       [2016-11-01 Tue 00:28]
+: :END:
+:
+: I wrote my own blog framework…

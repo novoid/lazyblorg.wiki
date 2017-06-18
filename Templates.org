@@ -1,4 +1,21 @@
-All templates for generating your blog are maintained in [[https://github.com/novoid/lazyblorg/blob/master/templates/blog-format.org][=templates/blog-format.org=]].
+[[file:Page-Types.org][Page Types]] > Templates
+
+There must be exactly one heading which meets the criteria of a
+templates heading (see below). Within this heading, separate HTML
+blocks define the HTML snippets that are used by lazyblorg to generate
+the HTML pages. Please take a look at [[https://github.com/novoid/lazyblorg/blob/master/templates/blog-format.org][templates/blog-format.org]] to get
+an impression how this works.
+
+You might want to start with [[https://github.com/novoid/lazyblorg/blob/master/templates/blog-format.org][my blog-format template]] and adapt it to
+your needs.
+
+- criteria
+  1. status is =DONE=
+  2. tag: ~blog~
+  3. tag: ~lb_templates~
+  4. =:ID:= property set
+  5. =:LOGBOOK:= contains a state change time-stamp to =DONE=
+  6. contains all necessary HTML blocks with pre-defined names
 
 The CSS of the blog is maintained in [[https://github.com/novoid/lazyblorg/blob/master/templates/public_voit.scss][=templates/public_voit.scss=]]. you
 will need a SCSS/SASS compiler to derive the actual CSS for your page.

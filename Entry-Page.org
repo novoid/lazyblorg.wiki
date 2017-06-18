@@ -1,0 +1,11 @@
+[[file:Page-Types.org][Page Types]] > Entry Page
+
+----------------
+
+The main or entry page is handled in a special way. It is a persistent
+page defined in [[https://github.com/novoid/lazyblorg/blob/master/templates/blog-format.org][blog-format.org]] whose content is generated using HTML
+snippets from the templates and enriched with links to the most recent
+updated pages. So far, there is not much Org-mode on the entry page.
+It is more or less a dash-board and a jumping page.
+
+The URL is like ~http://example.com/~

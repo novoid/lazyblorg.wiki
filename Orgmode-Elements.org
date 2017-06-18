@@ -14,7 +14,7 @@ If you want to get an overview on which sanitizing operation is done
 on what element, take a look at [[file:Sanitizing.org][Sanitizing]]. It also contains a
 description on the labels used in the sanitizing tables below.
 
-* Basic Text Formatting
+* [[file:Basic-Text-Formatting.org][Basic Text Formatting]]
 
 Currently supported [[http://orgmode.org/manual/Emphasis-and-monospace.html#Emphasis-and-monospace][Org-mode text formatting]]:
 

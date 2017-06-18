@@ -1,0 +1,19 @@
+[[file:Orgmode-Elements.org][Orgmode Elements]] > Basic Text Formatting
+
+--------------
+
+Currently supported [[http://orgmode.org/manual/Emphasis-and-monospace.html#Emphasis-and-monospace][Org-mode text formatting]]:
+
+| *Example*  | *Using Characters* | *Results in HTML* | *Notes*        |
+|------------+--------------------+-------------------+----------------|
+| *bold*     | asterisks          | =<b>=             |                |
+| ~code~     | tilde              | =<code>=          | See [[https://github.com/novoid/lazyblorg/issues/5][this issue]] |
+| =verbatim= | equality signs     | =<code>=          |                |
+
+Not yet supported, raise an issue or send a merge request if you need
+it:
+- /italic/
+- _underlined_
+- +strike-through+
+- [[http://orgmode.org/manual/Special-symbols.html#Special-symbols][special symbols]]
+- [[http://orgmode.org/manual/Subscripts-and-superscripts.html#Subscripts-and-superscripts][subscripts and superscripts]]

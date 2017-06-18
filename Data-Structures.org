@@ -1,6 +1,109 @@
 Here is a description of the most important and recurring data
 structures used in the Python source.
 
+In the source code, following things might be of interest:
+- =/lib/orgparser.py= → =parse_orgmode_file(…)=
+  - the main routine of the Org-mode parser
+- =/lib/htmlizer.py= → =sanitize_and_htmlize_blog_content(…)=
+  - the main routine of the HTMLization process
+
+* Org-Mode Element Overview
+:PROPERTIES:
+:ID: implemented-org-elements
+:CREATED:  [2017-06-17 Sat 23:20]
+:END:
+
+- http://orgmode.org/worg/dev/org-syntax.html
+  - OLD: list of Org Mode elements: http://article.gmane.org/gmane.emacs.orgmode/67871
+
+- Take a look at [[https://github.com/novoid/lazyblorg/blob/master/testdata/end_to_end_test/orgfiles/currently_supported_orgmode_syntax.org][an Org-mode test-file (for unit testing) containing
+  all implemented Org-mode syntax elements]]
+  - [[https://github.com/novoid/lazyblorg/blob/master/testdata/end_to_end_test/comparison/2014/01/30/full-syntax-test/index.html][This is the resulting HTML file]]
+  - [[http://www.karl-voit.at/2014/01/30/full-syntax-test/][Here is the live-HTML version on my blog]]
+
+Org elements: from =ox-ascii.el= (Org-mode)
+
+#+NAME: implemented-org-elements
+| *Org Element*         | [fn:earmarked] | [fn:lowprio] | implemented since | [fn:internalrepresentation]                                                                                               | *HTML5*                                                  |
+|-----------------------+----------------+--------------+-------------------+---------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------|
+| external hyperlinks   |                |              | <2014-01-30 Thu>  |                                                                                                                           | a                                                        |
+| internal links        |                |              | <2014-03-03 Mon>  |                                                                                                                           | a                                                        |
+| bold                  |                |              | <2014-01-30 Thu>  |                                                                                                                           | b                                                        |
+| center-block          |                | x            |                   |                                                                                                                           |                                                          |
+| clock                 |                | x            |                   |                                                                                                                           |                                                          |
+| code                  |                |              | <2014-01-30 Thu>  |                                                                                                                           | code                                                     |
+| drawer                |                | x            |                   |                                                                                                                           |                                                          |
+| dynamic-block         |                | x            |                   |                                                                                                                           |                                                          |
+| entity                |                |              |                   |                                                                                                                           |                                                          |
+| example-block         |                |              | <2014-01-30 Thu>  | ['example-block', 'name or None', [u'first line', u'second line']]                                                        | FIXXME                                                   |
+| example "colon-block" |                |              | <2014-08-10 Sun>  | ['colon-block', False, [u'first line', u'second line']]                                                                   | pre                                                      |
+| export-block          |                | x            |                   |                                                                                                                           |                                                          |
+| export-snippet        |                | x            |                   |                                                                                                                           |                                                          |
+| fixed-width           |                | x            |                   |                                                                                                                           |                                                          |
+| footnote-definition   |                | x            |                   |                                                                                                                           |                                                          |
+| footnote-reference    |                | x            |                   |                                                                                                                           |                                                          |
+| headline              |                |              | <2014-01-30 Thu>  | ['heading', {'level': 3, 'title': u'my title'}]                                                                           | section+header+h1                                        |
+| horizontal-rule       |                |              | <2014-01-31 Fri>  | ['hr']                                                                                                                    | (ignored and only interpreted to mark end of standfirst) |
+| inline-src-block      |                | x            |                   |                                                                                                                           |                                                          |
+| inlinetask            |                | x            |                   |                                                                                                                           |                                                          |
+| inner-template        |                | x            |                   |                                                                                                                           |                                                          |
+| italic                |                | x            |                   |                                                                                                                           |                                                          |
+| item                  |                |              |                   |                                                                                                                           |                                                          |
+| keyword               |                | x            |                   |                                                                                                                           |                                                          |
+| latex-environment     |                |              | <2014-01-30 Thu>  | [fn:pypandoc] ['latex-block', 'name or None', [u'first line', u'second line']]                                            |                                                          |
+| latex-fragment        |                | x            |                   |                                                                                                                           |                                                          |
+| line-break            |                | x            |                   |                                                                                                                           |                                                          |
+| link                  | x              |              |                   |                                                                                                                           |                                                          |
+| paragraph             |                |              | <2014-01-30 Thu>  | ['par', u'line1', u'line2']                                                                                               | p                                                        |
+| plain-list            | x              |              |                   | ['list-itemize', [u'first line', u'second line']]                                                                         | ul+li                                                    |
+| plain-text            |                |              | <2014-01-30 Thu>  | see: paragraph                                                                                                            |                                                          |
+| planning              |                | x            |                   |                                                                                                                           |                                                          |
+| quote-block           |                |              | <2014-01-30 Thu>  | ['quote-block', 'name or None', [u'first line', u'second line']]                                                          | blockquote                                               |
+| quote-section         |                | ?            |                   |                                                                                                                           |                                                          |
+| radio-target          |                | x            |                   |                                                                                                                           |                                                          |
+| section               |                |              | <2014-01-30 Thu>  | ['heading', {'title': u'Sub-heading foo', 'level': 3}]                                                                    | h2, h3, ...                                              |
+| special-block         |                | x            |                   |                                                                                                                           |                                                          |
+| src-block             |                |              | <2014-01-30 Thu>  | ['src-block', 'name or None', [u'first line', u'second line']]                                                            | pre                                                      |
+| statistics-cookie     |                | x            |                   |                                                                                                                           |                                                          |
+| strike-through        |                | x            |                   |                                                                                                                           |                                                          |
+| subscript             |                | x            |                   |                                                                                                                           |                                                          |
+| superscript           |                | x            |                   |                                                                                                                           |                                                          |
+| table                 | x              |              |                   | [fn:pypandoc]                                                                                                             |                                                          |
+| table-cell            | x              |              |                   |                                                                                                                           |                                                          |
+| table-row             | x              |              |                   |                                                                                                                           |                                                          |
+| target                |                |              |                   |                                                                                                                           |                                                          |
+| template              |                | x            |                   |                                                                                                                           |                                                          |
+| timestamp             |                | x            |                   |                                                                                                                           |                                                          |
+| underline             |                | x            |                   |                                                                                                                           |                                                          |
+| verbatim              | x              |              |                   |                                                                                                                           | pre                                                      |
+| verse-block           |                |              | <2014-01-30 Thu>  | ['verse-block', 'name or None', [u'first line', u'second line']]                                                          | pre                                                      |
+| html-block            |                |              | <2014-01-30 Thu>  | ['html-block', 'name or None', [u'first line', u'second line']]                                                           | pre (if no #+NAME: then insert directly!)                |
+| [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#images][tsfile-links]]          |                |              | <2017-06-17 Sat>  | ['cust_link_image', u'2017-03-11T18.29.20 Stars.jpg', {u'width': u'300', u'alt': u'Stars in a Tree', u'align': u'right'}] | figure, img + attributes, figcaption                     |
+| *the rest*            |                |              |                   | [fn:pypandoc]                                                                                                             |                                                          |
+
+NOTE: OrgParser is using "par" for anything it can not interpret as
+something else.
+
+[fn:earmarked] Planned to be implemented soon (or at all :-)
+
+[fn:lowprio] This feature is low on my personal development list (way
+take some time or might never get implemented)
+
+[fn:pypandoc] This element gets converted using pypndoc (and
+additional sanitizing)
+
+[fn:internalrepresentation] usually in list: ~blog_data['id-of-entry']['content']~
+
+- Blocks: (beginning with ~BEGIN_~)
+  - EXPORT (new with Org-mode 9)
+  - [[http://orgmode.org/org.html#index-g_t_0023_002bBEGIN_005fASCII-1620][ASCII]]
+  - [[http://orgmode.org/org.html#index-g_t_0023_002bBEGIN_005fHTML-1661][HTML]]   (deprecated since Org-mode 9)
+  - [[http://orgmode.org/org.html#index-g_t_0023_002bBEGIN_005fLATEX-1719][LATEX]]  (deprecated since Org-mode 9)
+  - [[http://orgmode.org/org.html#index-g_t_0023_002bBEGIN_005fQUOTE-1493][QUOTE]]
+  - [[http://orgmode.org/org.html#index-g_t_0023_002bBEGIN_005fSRC-1885][SRC]]
+  - [[http://orgmode.org/org.html#index-g_t_0023_002bBEGIN_005fVERSE-1492][VERSE]]
+
+
 * Representation of blog data
 :PROPERTIES:
 :ID: blog_data

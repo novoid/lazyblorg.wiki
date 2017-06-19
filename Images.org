@@ -95,6 +95,10 @@ is also scaled to this width in order to maximize transmission speed
 and browser performance. Currently, there is only support for defining
 the width and not the height.
 
+If you do not provide a =width= attribute, the original image is embedded without changes. This may result in large transfer volume and slow page performance. This also exposes all meta-data of the photograph such as GPS location, time-stamps, details about your digital camera, and so forth.
+
+When the image is scaled using a =width= parameter, a new, fresh image is created without the meta-data of the original image, preserving your privacy as well.
+
 You can use multiple =ATTR_HTML= lines to define multiple parameters
 in multiple lines:
 

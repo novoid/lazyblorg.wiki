@@ -36,11 +36,12 @@ In =config.py= you do have three options to configure related to images:
      - You should exclude the directories with your generated blog data from being indexed by Memacs.
    - Use an empty string to disable the Memacs index for lazyblorg.
 
-3. =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS=
-   - This is the good old-fashioned method: put in a relative or an
-     absolute path to a directory. This directory and all of its
-     sub-directories are traversed and all filenames are indexed for lazyblorg images.
-   - Use an empty string to disable including images via traversing the file system.
+3. =DIRECTORIES_WITH_IMAGE_ORIGINALS=
+   - This is the good old-fashioned method: add a list entry to a
+     relative or an absolute path to a directory. This directory and
+     all of its sub-directories are traversed and all filenames are
+     indexed for lazyblorg images.
+   - Use an empty list to disable including images via traversing the file system.
 
 So if you want to embed image files, you must configure
 =CUSTOMIZED_IMAGE_LINK_KEY= and at least one of the other options

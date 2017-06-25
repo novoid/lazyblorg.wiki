@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-24 20:38:30 vk>
+# Time-stamp: <2017-06-25 12:14:01 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -355,16 +355,6 @@ for tag, count in TAGS.items():
 : <a href="tag-cloud" class="size-0">tag-cloud</a>
 
 That's all. No need for a library ;-)
-
-** NEXT [#A] make =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS= a list
-SCHEDULED: <2017-06-25 Sun>
-:PROPERTIES:
-:CREATED:  [2017-06-24 Sat 20:28]
-:END:
-
-- only issue a warning when a folder can't be found.
-  - this allows me to add my personal dirs in the public =config.py=
-  - when lazyblorg can't locate linked images, there will be the error
 
 ** NEXT Add link to Internet Archive in footer                                            :userstory:
 :PROPERTIES:

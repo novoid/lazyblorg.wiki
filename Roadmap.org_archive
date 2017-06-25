@@ -3884,3 +3884,21 @@ CLOSED: [2017-06-17 Sat 23:12]
   - big = textwidth
 
 - [X] add snippet to documentation (Wiki)
+
+** DONE [#A] make =PARENT_DIRECTORY_WITH_IMAGE_ORIGINALS= a list
+CLOSED: [2017-06-25 Sun 12:13] SCHEDULED: <2017-06-25 Sun>
+:PROPERTIES:
+:CREATED:  [2017-06-24 Sat 20:28]
+:ARCHIVE_TIME: 2017-06-25 Sun 12:13
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-06-25 Sun 12:13]
+:END:
+
+- only issue a warning when a folder can't be found.
+  - this allows me to add my personal dirs in the public =config.py=
+  - when lazyblorg can't locate linked images, there will be the error

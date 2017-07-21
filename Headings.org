@@ -15,8 +15,66 @@ page as well as in the teaser-only feed.
 * Headings That Start a Blog Article
 
 Recognized as a potential blog article heading when it is a heading
-that got the tag =:blog:= (or customized content of
-=TAG_FOR_BLOG_ENTRY=) and no =NOEXPORT= tag.
+that got the tag =:blog:= (the default value of =TAG_FOR_BLOG_ENTRY=)
+and no =NOEXPORT= tag.
+
+* Tags
+
+Following tags do have special meanings when applied to headings that
+start a blog article:
+
+** Tag: =blog=
+
+This is the default value of =TAG_FOR_BLOG_ENTRY=.
+
+As mentioned above, only headings that are tagged with =blog= are
+considered to be a potential heading starting a blog article.
+
+** Tag: =hidden=
+
+When an article is tagged as =hidden=, the article gets published in
+the resulting files. However, following things do ignore or conceal
+the article:
+
+- Entry page
+- All feeds
+- Navigational pages
+
+This way, you are able to publish an article so that only people who
+know the final URL are able to navigate to it. The URL is derived as
+usual:
+
+- The =ID= is used as the directory of the article
+  - Optional ISO datestamps are removed beforehand
+  - examples:
+    - =foo-bar= → =foo-bar=
+    - =2017-07-21-foo-bar= → =foo-bar=
+- The URL is either:
+  - =BASE_URL/foo-bar/= for persistent articles
+  - =BASE_URL/2017/07/21/foo-bar/= for temporal articles
+  - =BASE_URL/tags/foo-bar/= for tag pages
+
+Please notice that adding the =hidden= tag after the blog article was
+published before without the =hidden= tag might still lead to hits
+when somebody is searching for it via search engines.
+
+** Tag: =lb_persistent=
+
+This is the default value of =TAG_FOR_PERSISTENT_ENTRY=.
+
+See [[file:Persistent-Pages.org][Persistent-Pages]] for details.
+
+** Tag: =lb_tags=
+
+This is the default value of =TAG_FOR_TAG_ENTRY=.
+
+See [[Tag-Pages.org][Tag-Pages]] for details.
+
+** Tag: =lb_templates=
+
+This is the default value of =TAG_FOR_TEMPLATES_ENTRY=.
+
+See [[file:Templates.org][Templates]] for details.
 
 * Headings Within a Blog Article
 

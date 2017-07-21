@@ -3902,3 +3902,20 @@ CLOSED: [2017-06-25 Sun 12:13] SCHEDULED: <2017-06-25 Sun>
 - only issue a warning when a folder can't be found.
   - this allows me to add my personal dirs in the public =config.py=
   - when lazyblorg can't locate linked images, there will be the error
+
+** DONE Wiki: document hidden tag (and more?)                                             :userstory:
+CLOSED: [2017-07-21 Fri 11:42] SCHEDULED: <2017-07-21 Fri>
+:PROPERTIES:
+:CREATED:  [2017-07-18 Tue 09:20]
+:ARCHIVE_TIME: 2017-07-21 Fri 11:42
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-07-21 Fri 11:42]
+- Rescheduled from "[2017-07-20 Thu]" on [2017-07-21 Fri 08:02]
+:END:
+
+- https://github.com/novoid/lazyblorg/wiki/Headings

@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-06-25 12:14:01 vk>
+# Time-stamp: <2017-07-21 11:42:54 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -356,6 +356,14 @@ for tag, count in TAGS.items():
 
 That's all. No need for a library ;-)
 
+** NEXT fix images in Atom feeds                                                                :bug:
+SCHEDULED: <2017-07-21 Fri>
+:PROPERTIES:
+:CREATED:  [2017-07-08 Sat 18:37]
+:END:
+:LOGBOOK:
+- Rescheduled from "[2017-07-20 Thu]" on [2017-07-21 Fri 08:02]
+:END:
 ** NEXT Add link to Internet Archive in footer                                            :userstory:
 :PROPERTIES:
 :CREATED:  [2017-06-15 Thu 23:05]

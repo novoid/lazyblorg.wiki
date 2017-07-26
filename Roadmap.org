@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-07-21 11:42:54 vk>
+# Time-stamp: <2017-07-26 13:12:35 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -355,28 +355,39 @@ for tag, count in TAGS.items():
 : <a href="tag-cloud" class="size-0">tag-cloud</a>
 
 That's all. No need for a library ;-)
+** NEXT move feed generator from htmlizer in own module       :architecture:
+:PROPERTIES:
+:CREATED:  [2014-03-18 Di 09:53]
+:END:
+
+** NEXT tag pages: Atom-feed for each tag                                                :userstory:
+:PROPERTIES:
+:CREATED:  [2016-11-01 Tue 11:53]
+:END:
+
+- link-only feeds
+
+*** NEXT selected tag-based feeds (english, german, bicycle,...)
+:PROPERTIES:
+:ID:       2016-05-22-tag-feeds
+:CREATED:  [2016-05-22 Sun 18:57]
+:END:
+** NEXT add "read more articles with tag FOOBAR" to bottom                                :userstory:
+:PROPERTIES:
+:CREATED:  [2014-10-25 Sat 21:56]
+:END:
+[2014-10-25 Sa. 09:22]
 
 ** NEXT fix images in Atom feeds                                                                :bug:
-SCHEDULED: <2017-07-21 Fri>
+SCHEDULED: <2017-07-26 Wed>
 :PROPERTIES:
 :CREATED:  [2017-07-08 Sat 18:37]
 :END:
 :LOGBOOK:
+- Rescheduled from "[2017-07-21 Fri]" on [2017-07-22 Sat 08:28]
 - Rescheduled from "[2017-07-20 Thu]" on [2017-07-21 Fri 08:02]
 :END:
-** NEXT Add link to Internet Archive in footer                                            :userstory:
-:PROPERTIES:
-:CREATED:  [2017-06-15 Thu 23:05]
-:END:
-
-- Example: http://karl-voit.at/apps-I-am-using/
-  - https://web.archive.org/web/*/karl-voit.at/apps-I-am-using/
-    (=http://= is optional)
-
-- [ ] add #ARTICLE_URL# as an template option
-- [ ] document it
-
-** NEXT Blog entries can not start with a list                                                  :bug:
+** NEXT fix: Blog entries can not start with a list                                             :bug:
 :PROPERTIES:
 :CREATED:  [2017-04-23 Sun 12:49]
 :END:
@@ -482,10 +493,6 @@ It holds a random ID. No need for the orgmode-id on the entry page.
   - metadata
   - FIXXME: more?
 
-** NEXT tag pages: Atom-feed for each tag                                                :userstory:
-:PROPERTIES:
-:CREATED:  [2016-11-01 Tue 11:53]
-:END:
 ** DONE analyze and steal CSS for columns from [[http://endlessparentheses.com/how-i-blog-one-year-of-posts-in-a-single-org-file.html][URL]]                                    :architecture:
 CLOSED: [2015-06-27 Sat 19:06] SCHEDULED: <2015-06-27 Sat>
 :PROPERTIES:
@@ -678,17 +685,6 @@ CLOSED: [2015-06-27 Sat 19:06] SCHEDULED: <2015-06-27 Sat>
 - Rescheduled from "<2015-06-28 Sun>" on [2015-07-11 Sat 11:51]
 :END:
 
-** NEXT DOI for blog entries?
-:PROPERTIES:
-:CREATED:  [2016-10-07 Fri 14:50]
-:END:
-
-- http://www.doi.org/faq.html
-  - «register via a DOI Registration Agency (RA)»
-  - annual fees: [[http://www.crossref.org/02publishers/20pub_fees.html][example by crossref]]
-    - no free service
-- [[https://thewinnower.com/posts/archiving-and-aggregating-alternative-scholarly-content-dois-for-blogs][Wordpress-plugin which provides DOIs]]
-
 ** STARTED [#A] branch: replace htmlizer with pypandoc                                :architecture:
 :PROPERTIES:
 :CREATED:  [2015-01-27 Tue 12:22]
@@ -753,66 +749,9 @@ CLOSED: [2015-06-27 Sat 19:06] SCHEDULED: <2015-06-27 Sat>
       - [ ] sanitize_html_characters() -> completely obsolete?
       - [ ] _generate_temporal_article()
       - [ ] _generate_persistent_article()
-
-** NEXT add? [[http://www.heise.de/newsticker/meldung/c-t-entwickelt-datenschutzfreundliche-Social-Media-Buttons-weiter-2466687.html][Shariff: c't entwickelt datenschutzfreundliche Social-Media-Buttons weiter]]   :userstory:
-:PROPERTIES:
-:CREATED:  [2014-11-30 Sun 12:42]
-:END:
-
-- Erklärung: http://www.heise.de/newsticker/foren/S-Re-Find-ich-schon-Re-Keine-gute-Idee/forum-288901/msg-26149283/read/
-  - http://www.heise.de/ct/ausgabe/2014-26-Social-Media-Buttons-datenschutzkonform-nutzen-2463330.html
-- https://github.com/heiseonline/shariff
 ** NEXT CSS: blocks like src: remove lines from right/top/bottom & add color gradient to right :wish:
 :PROPERTIES:
 :CREATED:  [2014-08-10 Sun 18:32]
-:END:
-
-** SOMEDAY tag cloud: contrast of tags resembles age of usage
-:PROPERTIES:
-:CREATED:  [2017-01-02 Mon 16:56]
-:END:
-:LOGBOOK:
-- State "SOMEDAY"    from "NEXT"       [2017-02-12 Sun 11:01]
-:END:
-
-- contrast of tag colour :: last menioning of tag
-     - light gray: every tag that was not mentioned in the recent two years
-     - several steps of grayiness/black from two years until now (or
-       most recent blog article)
-     - [ ] need for a legend?
-
-- [ ] implement "taglist_with_update_date(create/update)"
-** SOMEDAY switch to Bootstrap CSS/HTML framework                                     :architecture:
-:PROPERTIES:
-:CREATED:  [2015-07-14 Tue 17:22]
-:END:
-:LOGBOOK:
-- State "SOMEDAY"    from ""           [2015-07-14 Tue 17:22]
-:END:
-
-- Bootstrap: outsourcing my poor CSS knowledge to experts
-  - https://en.wikipedia.org/wiki/Bootstrap_%28front-end_framework%29
-    - http://getbootstrap.com/
-      - http://getbootstrap.com/examples/blog/
-  - http://prideparrot.com/blog/archive/2014/4/blog_template_using_twitter_bootstrap3_part1
-    - verbose how-to from ground up!
-      - almost too verbose :-(
-    - looks great!
-  - http://erjjones.github.io/blog/How-I-built-my-blog-in-one-day/
-    - with Jekyll
-
-downsides:
-- add an external dependency
-- add complexity (I may not need?)
-- current HTML has to be re-designed to fit Bootstrap
-- I still need to understand something in order to adapt it to my needs
-
-** SOMEDAY bridge to Diaspora or similar Twitter-like services
-:PROPERTIES:
-:CREATED:  [2017-01-06 Fri 22:59]
-:END:
-:LOGBOOK:
-- State "SOMEDAY"    from "STARTED"    [2017-01-06 Fri 22:59]
 :END:
 
 ** NEXT fix: ~-escaping                                                                        :bug:
@@ -900,21 +839,11 @@ on https://karl-voit.at/2014/03/25/xdu
 :PROPERTIES:
 :CREATED:  [2014-03-16 Sun 20:04]
 :END:
-** NEXT move feed generator from htmlizer in own module       :architecture:
-:PROPERTIES:
-:CREATED:  [2014-03-18 Di 09:53]
-:END:
 ** NEXT Tag statistics page
 
 - 10 most frequently used tags (with occurrence)
 - 10 leastd frequently used tags (with occurrence; if occurrence == 1
   → show link to article)
-
-** NEXT selected tag-based feeds (english, german, bicycle,...)
-:PROPERTIES:
-:ID:       2016-05-22-tag-feeds
-:CREATED:  [2016-05-22 Sun 18:57]
-:END:
 
 ** NEXT create pull-request on https://github.com/hober/planet.emacsen.org/ for my emacs/english feed
 SCHEDULED: <2017-03-08 Wed>
@@ -1098,11 +1027,6 @@ like monthly overview but only for the day
 :END:
 
 - htmlizer.py -> "## FIXXME: replace pre with suitable source code environment!"
-** NEXT add "read more articles with tag FOOBAR" to bottom                                :userstory:
-:PROPERTIES:
-:CREATED:  [2014-10-25 Sat 21:56]
-:END:
-[2014-10-25 Sa. 09:22]
 
 ** TODO ID of sub-headings get stored and processed to anchors   :userstory:
 :PROPERTIES:
@@ -1801,6 +1725,97 @@ display: block;
 
 - example: http://www.tbray.org/ongoing/When/200x/2006/04/08/Picture-Frames
   - caution: that's Java
+
+** SOMEDAY Atom-feeds for link combinations
+:PROPERTIES:
+:CREATED:  [2017-07-26 Wed 00:18]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from              [2017-07-26 Wed 00:18]
+:END:
+
+- link-only feeds
+- tag combinations always alphabetically ordered
+  - not foo_bar but bar_foo
+  - so that any user can guess them
+    - instead of
+      - finding the links
+      - generating a multifold of feeds (bar_foo *and* foo_bar) with
+        same content
+
+** SOMEDAY DOI for blog entries?
+:PROPERTIES:
+:CREATED:  [2016-10-07 Fri 14:50]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from "NEXT"       [2017-07-26 Wed 13:09]
+:END:
+
+- http://www.doi.org/faq.html
+  - «register via a DOI Registration Agency (RA)»
+  - annual fees: [[http://www.crossref.org/02publishers/20pub_fees.html][example by crossref]]
+    - no free service
+- [[https://thewinnower.com/posts/archiving-and-aggregating-alternative-scholarly-content-dois-for-blogs][Wordpress-plugin which provides DOIs]]
+
+** SOMEDAY add? [[http://www.heise.de/newsticker/meldung/c-t-entwickelt-datenschutzfreundliche-Social-Media-Buttons-weiter-2466687.html][Shariff: c't entwickelt datenschutzfreundliche Social-Media-Buttons weiter]] :userstory:
+:PROPERTIES:
+:CREATED:  [2014-11-30 Sun 12:42]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from "NEXT"       [2017-07-26 Wed 13:09]
+:END:
+
+- Erklärung: http://www.heise.de/newsticker/foren/S-Re-Find-ich-schon-Re-Keine-gute-Idee/forum-288901/msg-26149283/read/
+  - http://www.heise.de/ct/ausgabe/2014-26-Social-Media-Buttons-datenschutzkonform-nutzen-2463330.html
+- https://github.com/heiseonline/shariff
+
+** SOMEDAY tag cloud: contrast of tags resembles age of usage
+:PROPERTIES:
+:CREATED:  [2017-01-02 Mon 16:56]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from "NEXT"       [2017-02-12 Sun 11:01]
+:END:
+
+- contrast of tag colour :: last menioning of tag
+     - light gray: every tag that was not mentioned in the recent two years
+     - several steps of grayiness/black from two years until now (or
+       most recent blog article)
+     - [ ] need for a legend?
+
+- [ ] implement "taglist_with_update_date(create/update)"
+** SOMEDAY switch to Bootstrap CSS/HTML framework                                     :architecture:
+:PROPERTIES:
+:CREATED:  [2015-07-14 Tue 17:22]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from ""           [2015-07-14 Tue 17:22]
+:END:
+
+- Bootstrap: outsourcing my poor CSS knowledge to experts
+  - https://en.wikipedia.org/wiki/Bootstrap_%28front-end_framework%29
+    - http://getbootstrap.com/
+      - http://getbootstrap.com/examples/blog/
+  - http://prideparrot.com/blog/archive/2014/4/blog_template_using_twitter_bootstrap3_part1
+    - verbose how-to from ground up!
+      - almost too verbose :-(
+    - looks great!
+  - http://erjjones.github.io/blog/How-I-built-my-blog-in-one-day/
+    - with Jekyll
+
+downsides:
+- add an external dependency
+- add complexity (I may not need?)
+- current HTML has to be re-designed to fit Bootstrap
+- I still need to understand something in order to adapt it to my needs
+
+** SOMEDAY bridge to Diaspora or similar Twitter-like services
+:PROPERTIES:
+:CREATED:  [2017-01-06 Fri 22:59]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from "STARTED"    [2017-01-06 Fri 22:59]
+:END:
 
 ** SOMEDAY include image files via =lbimg= custom link                                   :userstory:
 :PROPERTIES:

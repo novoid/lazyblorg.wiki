@@ -3919,3 +3919,42 @@ CLOSED: [2017-07-21 Fri 11:42] SCHEDULED: <2017-07-21 Fri>
 :END:
 
 - https://github.com/novoid/lazyblorg/wiki/Headings
+
+** CANCELLED print out path/filename of embedded images in log file                       :userstory:
+CLOSED: [2017-07-26 Wed 12:51]
+:PROPERTIES:
+:CREATED:  [2017-07-22 Sat 12:12]
+:ARCHIVE_TIME: 2017-07-26 Wed 12:52
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: CANCELLED
+:END:
+:LOGBOOK:
+- State "CANCELLED"  from "NEXT"       [2017-07-26 Wed 12:51] \\
+  I don't want to mess up clean and nice stdout output and within the verbose output, you can parse it already.
+:END:
+
+- why
+  - in order to be able to get them on a central point for, e.g., tagging
+
+** DONE Add link to Internet Archive in footer                                            :userstory:
+CLOSED: [2017-07-26 Wed 12:52]
+:PROPERTIES:
+:CREATED:  [2017-06-15 Thu 23:05]
+:ARCHIVE_TIME: 2017-07-26 Wed 12:52
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-07-26 Wed 12:52]
+:END:
+
+- Example: http://karl-voit.at/apps-I-am-using/
+  - https://web.archive.org/web/*/karl-voit.at/apps-I-am-using/
+    (=http://= is optional)
+
+- [X] add #ARTICLE_URL# as an template option
+- [X] document it

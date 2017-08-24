@@ -12,6 +12,7 @@ For *users of lazyblorg*:
 - [[file:Orgmode-Elements.org][Orgmode Elements]] - what Org-mode syntax elements you can use in
   lazyblorg and how they differ from Org-mode syntax
   - most probably a *must-read*
+- [[file:Feeds.org][Feeds]] - Atom feeds generated to notify your visitors on new articles
 - [[file:FAQs.org][FAQs]] - frequently asked questions
 - [[file:Roadmap.org][Roadmap]] - what will be developed in the future
 - [[file:Project-Origin.org][Project Origin]] - some stories about the origin of this project and its name

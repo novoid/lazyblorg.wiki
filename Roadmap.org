@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-07-26 13:12:35 vk>
+# Time-stamp: <2017-08-30 10:48:47 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -355,6 +355,19 @@ for tag, count in TAGS.items():
 : <a href="tag-cloud" class="size-0">tag-cloud</a>
 
 That's all. No need for a library ;-)
+
+** NEXT add: "those articles link to this one" at bottom
+:PROPERTIES:
+:CREATED:  [2017-08-30 Wed 10:37]
+:END:
+
+- [ ] collect all articles which mention the ID of the current one and generate a list of it
+  : [[id:IDOFOTHERARTICLE][TITLEOFOTHERARTICLE]]
+- [ ] order: oldest first
+- [ ] configure templates per language for it
+- [ ] if list is longer than XX entries, hide/collapse it with CSS only
+- [ ] do it also for tag pages? (maybe not)
+
 ** NEXT move feed generator from htmlizer in own module       :architecture:
 :PROPERTIES:
 :CREATED:  [2014-03-18 Di 09:53]

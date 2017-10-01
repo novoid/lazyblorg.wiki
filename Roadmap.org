@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-08-30 10:48:47 vk>
+# Time-stamp: <2017-10-01 15:00:04 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -356,17 +356,12 @@ for tag, count in TAGS.items():
 
 That's all. No need for a library ;-)
 
-** NEXT add: "those articles link to this one" at bottom
+** NEXT fix: internal links do not get sanitized in quote blocks                                :bug:
 :PROPERTIES:
-:CREATED:  [2017-08-30 Wed 10:37]
+:CREATED:  [2017-09-30 Sat 22:22]
 :END:
 
-- [ ] collect all articles which mention the ID of the current one and generate a list of it
-  : [[id:IDOFOTHERARTICLE][TITLEOFOTHERARTICLE]]
-- [ ] order: oldest first
-- [ ] configure templates per language for it
-- [ ] if list is longer than XX entries, hide/collapse it with CSS only
-- [ ] do it also for tag pages? (maybe not)
+[[file:~/src/lazyblorg/testdata/end_to_end_test/result/2017/09/30/link-test/index.html]]
 
 ** NEXT move feed generator from htmlizer in own module       :architecture:
 :PROPERTIES:

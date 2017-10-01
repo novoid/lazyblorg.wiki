@@ -3958,3 +3958,24 @@ CLOSED: [2017-07-26 Wed 12:52]
 
 - [X] add #ARTICLE_URL# as an template option
 - [X] document it
+
+** DONE add: "those articles link to this one" at bottom
+CLOSED: [2017-10-01 Sun 14:58]
+:PROPERTIES:
+:CREATED:  [2017-08-30 Wed 10:37]
+:ARCHIVE_TIME: 2017-10-01 Sun 14:58
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-10-01 Sun 14:58]
+:END:
+
+- [X] collect all articles which mention the ID of the current one and generate a list of it
+  : [[id:IDOFOTHERARTICLE][TITLEOFOTHERARTICLE]]
+- [X] order: oldest first
+- [X] configure templates per language for it
+- [ ] if list is longer than XX entries, hide/collapse it with CSS only
+- [X] do it also for tag pages? (maybe not)

@@ -43,6 +43,17 @@ In =config.py= you do have three options to configure related to images:
      indexed for lazyblorg images.
    - Use an empty list to disable including images via traversing the file system.
 
+4. =IMAGE_CACHE_DIRECTORY=
+   - This optional directory holds a path to an existing folder which
+     is used to copy images that were resized too meet the width
+     stated by the user (=ATTR_HTML= below).
+   - To speed up blog data generation time, the resized images that
+     have a more recent modification time compared to the original
+     file are stored here and copied to the target directory on blog
+     data generation time.
+   - It is an empty string or a non-existing path if image cache is
+     disabled.
+
 So if you want to embed image files, you must configure
 =CUSTOMIZED_IMAGE_LINK_KEY= and at least one of the other options
 (Memacs and/or directory traversal) as well.

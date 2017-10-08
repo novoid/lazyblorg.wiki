@@ -118,6 +118,9 @@ Please also note that this parser only implements a sub-set of
 Org-mode syntax (see [[file:Orgmode-Elements.org][Orgmode Elements]]). For the rest, I am using
 Pandoc which works quite well.
 
+If you are looking for other or more general Org-mode syntax parsers,
+please [[http://orgmode.org/worg/org-tools/][do read this page]].
+
 * I do have a question but it is not listed here. Where to ask?
 
 Just drop me a line: lazyblorg <at-sign> Karl <minus-sign> Voit <dot> at

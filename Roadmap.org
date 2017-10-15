@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-10-01 15:00:04 vk>
+# Time-stamp: <2017-10-14 12:02:40 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -355,6 +355,14 @@ for tag, count in TAGS.items():
 : <a href="tag-cloud" class="size-0">tag-cloud</a>
 
 That's all. No need for a library ;-)
+
+** NEXT supress multiple tags of one blog entry                                                 :bug:
+:PROPERTIES:
+:CREATED:  [2017-10-14 Sat 12:01]
+:END:
+
+- issue: when an article is tagged twice with "foo", it appears twice
+  in the tag page and so forth
 
 ** NEXT fix: internal links do not get sanitized in quote blocks                                :bug:
 :PROPERTIES:

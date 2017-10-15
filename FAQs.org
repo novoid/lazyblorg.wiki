@@ -25,6 +25,9 @@ The Python parser implements a sub-set of Org-mode syntax. See [[file:Orgmode-El
 Elements]] for a list of supported elements. As a fall-back for all
 other Org-mode elements, pandoc is used which works quite well.
 
+Please do leave *an empty line between two different syntax elements*
+such as paragraphs, lists, blocks, and so forth.
+
 An Org-mode test-file (for unit testing) containing all implemented
 Org-mode syntax elements can be found [[https://github.com/novoid/lazyblorg/blob/master/testdata/end_to_end_test/orgfiles/currently_supported_orgmode_syntax.org][here]].
 

@@ -3979,3 +3979,21 @@ CLOSED: [2017-10-01 Sun 14:58]
 - [X] configure templates per language for it
 - [ ] if list is longer than XX entries, hide/collapse it with CSS only
 - [X] do it also for tag pages? (maybe not)
+
+** DONE [#A] tag cloud on entry page                                                      :userstory:
+CLOSED: [2017-12-26 Tue 17:00] SCHEDULED: <2017-12-26 Tue>
+:PROPERTIES:
+:CREATED:  [2017-12-18 Mon 14:58]
+:ARCHIVE_TIME: 2017-12-26 Tue 17:00
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-12-26 Tue 17:00]
+:END:
+
+- why
+  - emphasize navigation via tags by putting it on the top of the
+    entry page

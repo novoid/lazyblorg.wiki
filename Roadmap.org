@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-10-14 12:02:40 vk>
+# Time-stamp: <2017-12-26 17:00:27 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -356,6 +356,36 @@ for tag, count in TAGS.items():
 
 That's all. No need for a library ;-)
 
+** DONE [#A] fix [[https://github.com/novoid/lazyblorg/issues/13][issue #13]]: requirements.txt
+CLOSED: [2017-10-29 Sun 13:06] SCHEDULED: <2017-10-29 Sun>
+:PROPERTIES:
+:CREATED:  [2017-10-28 Sat 10:52]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-10-29 Sun 13:06]
+:END:
+
+** DONE [#A] fix [[https://github.com/novoid/lazyblorg/issues/12][issue #12]]: KeyError: 'autotags'
+CLOSED: [2017-10-29 Sun 13:06] SCHEDULED: <2017-10-29 Sun>
+:PROPERTIES:
+:CREATED:  [2017-10-28 Sat 10:52]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-10-29 Sun 13:06]
+:END:
+** NEXT [#A] publicvoit/lazyblorg: config: =WARN_IF_NOT_TAGGED_WITH="publicvoit"=
+SCHEDULED: <2017-12-26 Tue>
+:PROPERTIES:
+:CREATED:  [2017-12-19 Tue 09:53]
+:END:
+:LOGBOOK:
+- Rescheduled from "[2017-12-25 Mon]" on [2017-12-25 Mon 20:34]
+:END:
+
+** NEXT move or copy "Archive" link to "published on ..."                                 :userstory:
+:PROPERTIES:
+:CREATED:  [2017-11-24 Fri 08:06]
+:END:
 ** NEXT supress multiple tags of one blog entry                                                 :bug:
 :PROPERTIES:
 :CREATED:  [2017-10-14 Sat 12:01]
@@ -429,6 +459,10 @@ That's all. No need for a library ;-)
   - ... when there are:
     - articles tagged with tag1, tag2, and tag3
     - no articles tagged with tag2 and tag3 combined
+
+- tag cloud with links whose names are: "tag1+tag2" "tag3+tag2"
+  "tag4+tag2" ... on page of tag2 (and so on)
+- list of all articles that have (at least) the matching tags
 
 - [ ] set level of depth in config.py; default = 1
 
@@ -2152,6 +2186,8 @@ This does not work very well:
 - html-results get hidden with -filetype... that are shown without
   this filter
 - there is weird difference between -filetype:txt -filetype:.txt -filetype:org.txt
+
+
 * Local Variables                                                  :noexport:
 # Local Variables:
 # mode: auto-fill

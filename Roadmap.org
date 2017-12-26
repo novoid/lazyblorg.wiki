@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-12-26 17:00:27 vk>
+# Time-stamp: <2017-12-26 17:53:00 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -373,15 +373,6 @@ CLOSED: [2017-10-29 Sun 13:06] SCHEDULED: <2017-10-29 Sun>
 :LOGBOOK:
 - State "DONE"       from "NEXT"       [2017-10-29 Sun 13:06]
 :END:
-** NEXT [#A] publicvoit/lazyblorg: config: =WARN_IF_NOT_TAGGED_WITH="publicvoit"=
-SCHEDULED: <2017-12-26 Tue>
-:PROPERTIES:
-:CREATED:  [2017-12-19 Tue 09:53]
-:END:
-:LOGBOOK:
-- Rescheduled from "[2017-12-25 Mon]" on [2017-12-25 Mon 20:34]
-:END:
-
 ** NEXT move or copy "Archive" link to "published on ..."                                 :userstory:
 :PROPERTIES:
 :CREATED:  [2017-11-24 Fri 08:06]

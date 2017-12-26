@@ -3997,3 +3997,18 @@ CLOSED: [2017-12-26 Tue 17:00] SCHEDULED: <2017-12-26 Tue>
 - why
   - emphasize navigation via tags by putting it on the top of the
     entry page
+
+** DONE [#A] publicvoit/lazyblorg: config: =WARN_IF_NOT_TAGGED_WITH="publicvoit"=
+CLOSED: [2017-12-26 Tue 17:52] SCHEDULED: <2017-12-26 Tue>
+:PROPERTIES:
+:CREATED:  [2017-12-19 Tue 09:53]
+:ARCHIVE_TIME: 2017-12-26 Tue 17:52
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2017-12-26 Tue 17:52]
+- Rescheduled from "[2017-12-25 Mon]" on [2017-12-25 Mon 20:34]
+:END:

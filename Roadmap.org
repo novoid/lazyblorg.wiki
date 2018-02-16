@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2017-12-26 17:53:00 vk>
+# Time-stamp: <2018-02-16 15:39:40 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -373,6 +373,42 @@ CLOSED: [2017-10-29 Sun 13:06] SCHEDULED: <2017-10-29 Sun>
 :LOGBOOK:
 - State "DONE"       from "NEXT"       [2017-10-29 Sun 13:06]
 :END:
+
+** NEXT Redesign CSS/layout to use CSS Grid
+:PROPERTIES:
+:CREATED:  [2018-02-03 Sat 11:33]
+:END:
+
+- awesome talk https://www.youtube.com/watch?v=7kVeCqQCxlk&feature=youtu.be
+- simple example: https://codepen.io/mor10/pen/QvmLpd
+- https://gridbyexample.com/
+
+** NEXT warn alternative filename - debug only as long as file found
+SCHEDULED: <2018-02-24 Sat>
+:PROPERTIES:
+:CREATED:  [2017-12-28 Thu 13:37]
+:END:
+:LOGBOOK:
+- Rescheduled from "[2018-02-11 Sun]" on [2018-02-11 Sun 21:06]
+- Rescheduled from "[2018-02-04 Sun]" on [2018-02-04 Sun 10:09]
+- Rescheduled from "[2018-01-20 Sat]" on [2018-01-21 Sun 11:47]
+- Rescheduled from "[2018-01-14 Sun]" on [2018-01-14 Sun 19:22]
+- Rescheduled from "[2018-01-07 Sun]" on [2018-01-07 Sun 18:55]
+- Rescheduled from "[2018-01-01 Mon]" on [2018-01-03 Wed 17:16]
+- Rescheduled from "[2017-12-30 Sat]" on [2017-12-30 Sat 22:50]
+:END:
+[2017-12-27 Wed 22:36]
+
+** NEXT Suche von alternativen Dateinamen, der nur aus YYYY-MM-DD + Name besteht
+:PROPERTIES:
+:CREATED:  [2017-12-28 Thu 13:37]
+:END:
+
+- Suche in Schleife von vorne weg, bis
+  - nur ein eindeutiger Hit gefunden wird oder
+  - keiner mehr gefunden wird oder
+  - der String zu Ende ist
+
 ** NEXT move or copy "Archive" link to "published on ..."                                 :userstory:
 :PROPERTIES:
 :CREATED:  [2017-11-24 Fri 08:06]
@@ -1768,6 +1804,30 @@ display: block;
 
 - example: http://www.tbray.org/ongoing/When/200x/2006/04/08/Picture-Frames
   - caution: that's Java
+
+** SOMEDAY Think about a new parser approach using Pandoc filters                      :architecture:
+:PROPERTIES:
+:CREATED:  [2018-02-16 Fri 15:33]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from              [2018-02-16 Fri 15:33]
+:END:
+
+- Source
+  - [[https://www.reddit.com/r/emacs/comments/7x9qjy/using_emacs_41_pandoc/][Using Emacs 41 Pandoc]]: https://pandoc.org/filters.html
+    - AST (Abstract Syntax Tree) of the internal format of pandoc usable for external tools like lazyblorg
+  - Could be done even in Python! :-)
+
+- Advantages
+  - Parsing would be "outsourced" to pandoc
+- Disadvantages
+  - Large dependency on pandoc and its internal structure and code
+  - New approach using filters on the already parsed AST
+    - Not sure if everything from the current approach could be mapped
+      to the new one: misc "layers" of replacements are done in
+      different stages of org-parser and htmlizer.
+  - lazyblorg would be an add-on to pandoc(?)
+    - Not sure about that though.
 
 ** SOMEDAY Atom-feeds for link combinations
 :PROPERTIES:

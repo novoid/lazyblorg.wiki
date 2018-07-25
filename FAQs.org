@@ -98,12 +98,12 @@ Please do read my statement on [[https://github.com/novoid/lazyblorg/issues/2][G
 
 * Isn't this quite slow?
 
-As with 2016-11-18, the parser and htmlizer is performing pretty well
+As with 2018-07-25, the parser and htmlizer is performing pretty well
 in my opinion. When I re-generate [[http://karl-voit.at][my whole blog]], I currently get this
 summary output:
 
-: Parsed 19 Org-mode files with 500483 lines (in 4.29 seconds)
-: Generated 402 articles: 10 persistent, 300 temporal, 91 tag, 1 entry page (in 7.93 seconds)
+: Parsed 25 Org-mode files with 641744 lines (in 6.91 seconds)
+: Generated 590 articles: 17 persistent, 475 temporal, 97 tag-pages, the entry page, and also scaled 3 images (in 43.41 seconds)
 
 * Can I use the Org-mode parser (in Python) for other purposes as well?
 

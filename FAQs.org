@@ -112,7 +112,7 @@ Yes, please do read [[https://github.com/novoid/lazyblorg/wiki][the Wiki]] and [
 Although, you have to modify it a bit since I filter out headings that
 meet the criteria of being a blog article. You also have to know that
 I did not write a clean parser (separate lexical and syntactic
-analysis) for Org-mode. I used the naive line-by-line method in order
+analysis) for Org-mode. I used the naïve line-by-line method in order
 to get the sub-set Org-mode syntax done quickly. There certainly is a
 downside of this method in terms of capability and probably also
 maintainability.

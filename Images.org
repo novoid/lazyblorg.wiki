@@ -29,6 +29,8 @@ However, not all images can be found on the public internet and those
 links are not stable. Therefore, you want to host images on your own
 blog.
 
+--------------
+
 Following chapter describes your possibilities to embed image files
 that are located on your computer and which should get copied and
 published with your blog data as well.

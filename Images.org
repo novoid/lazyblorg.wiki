@@ -2,6 +2,22 @@
 
 --------------
 
+You have /three/ different possibilities to embed images to a blog post:
+
+1. Using a standard HTML snippet
+2. Using the proposed =tsfile:= custom link using a defined set of folders to search for images (=DIRECTORIES_WITH_IMAGE_ORIGINALS=) /only/
+3. Using the proposed =tsfile:= custom link using a defined set of folders to search for images (=DIRECTORIES_WITH_IMAGE_ORIGINALS=) /and/ also using your [[https://github.com/novoid/memacs][Memacs]] index of the [[https://github.com/novoid/Memacs/blob/master/docs/memacs_filenametimestamps.org][filenametimestamps module]]
+
+Of course, HTML snippets always work. You can combine all three methods above.
+
+The easiest to start with is the HTML snippet method. The downside is, that you have to link to publicly available images.
+
+The =tsfile:= method with a simple lookup within =DIRECTORIES_WITH_IMAGE_ORIGINALS= is quite easy to set-up. You just have to make sure that all linked images are within the set of defined folders. This also comes with the algorithm that finds your files even when they are renamed by [[https://github.com/novoid/filetags][tagging]]. See "Smart tsfile Image File Search" below for details.
+
+The =tsfile:= method in combination with Memacs has a huge advantage: You don't have to worry again, where your image files are located. You can even move them around within your file system without breaking any links on your blog. Indexing your files is done by Memacs.
+
+* Embedding Images via HTML
+
 Using HTML snippets you can embed image files hosted on the web via
 HTML snippets such as:
 
@@ -58,7 +74,7 @@ So if you want to embed image files, you must configure
 =CUSTOMIZED_IMAGE_LINK_KEY= and at least one of the other options
 (Memacs and/or directory traversal) as well.
 
-* Embedding Image Files
+* Embedding tsfile Image Files
 
 You have may different choices on how to embed image files in a blog
 article of yours.
@@ -139,7 +155,7 @@ images with paragraphs that contain enough text to float until the
 bottom of the image. Otherwise, there could be overlapping page
 elements.
 
-* Smart Image File Search
+* Smart tsfile Image File Search
 
 If you do use [[http://karl-voit.at/managing-digital-photographs/][a similar image management method to mine]], you might
 face following situation as well. You have taken a great photograph
@@ -166,7 +182,7 @@ the broken filename.
 
 Isn't this great? I'm loving it!
 
-* Easy Embedding Images with Yasnippet
+* Easy Embedding Images with a Yasnippet Snippet
 
 If you are as lazy as I am (at least you're using a blog software that
 contains the word «lazy» in its name!) you won't type all those things

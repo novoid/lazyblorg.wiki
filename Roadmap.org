@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2018-09-23 11:15:21 vk>
+# Time-stamp: <2018-09-23 14:11:48 vk>
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -373,76 +373,6 @@ CLOSED: [2017-10-29 Sun 13:06] SCHEDULED: <2017-10-29 Sun>
 :LOGBOOK:
 - State "DONE"       from "NEXT"       [2017-10-29 Sun 13:06]
 :END:
-
-** NEXT Migrate to Python3 [[https://github.com/novoid/lazyblorg/issues/22][GH-issue]]
-SCHEDULED: <2018-09-23 Sun>
-:PROPERTIES:
-:CREATED:  [2018-09-23 Sun 11:05]
-:END:
-
-- 2018-09-23: I somehow thought I did it already :-O
-
-- process
-  1. converting Python 2 to 3: http://python3porting.com/
-     - =2to3 -w myoldscript.py= -> writing
-  2. adapt shebang "python(2)"→"python3"
-     - =#!/usr/bin/env python3=
-  3. check for unicode checks
-     - =assert(type(tag) == unicode)= - there might be redundant checks after 2to3: assert(x=str or x=str)
-
-
-All Python files:
-- [X] ./config.py
-- [ ] ./lazyblorg.py
-- [ ] ./lib/orgparser.py
-- [ ] ./lib/htmlizer.py
-- [ ] ./lib/orgformat.py
-- [ ] ./lib/utils.py
-- [ ] ./tests/lazyblorg_test.py
-- [ ] ./lib/tests/pypandoc_test.py
-- [ ] ./lib/tests/orgparser_test.py
-- [ ] ./lib/tests/htmlizer_test.py
-- [ ] ./lib/tests/utils_test.py
-
-Unicode lines:
-- [ ] lazyblorg.py:            #     AttributeError: 'unicode' object has no attribute 'items'
-- [ ] lib/htmlizer.py:        assert(isinstance(links_atom_feed, unicode))
-- [ ] lib/htmlizer.py:        assert(isinstance(teaser_atom_feed, unicode))
-- [ ] lib/htmlizer.py:        assert(isinstance(content_atom_feed, unicode))
-- [ ] lib/htmlizer.py:        assert(isinstance(orgmode, unicode))
-- [ ] lib/htmlizer.py:        assert(isinstance(latex, unicode))
-- [ ] lib/htmlizer.py:        assert(isinstance(content, unicode))
-- [ ] lib/htmlizer.py:        assert(isinstance(content, unicode))
-- [ ] lib/htmlizer.py:        assert(isinstance(targetid, unicode) or isinstance(targetid, str))
-- [ ] lib/htmlizer.py:        assert(type(content) in [unicode, str])
-- [ ] lib/htmlizer.py:                if type(url) not in [unicode, str]:
-- [ ] lib/htmlizer.py:                if type(url) not in [unicode, str]:
-- [ ] lib/htmlizer.py:                       type(back_reference_title_list[0]['title']) == unicode:
-- [ ] lib/htmlizer.py:        Iterates over the contentarray and returns a concatenated string in unicode.
-- [ ] lib/htmlizer.py:        @param return: string with collected content strings in unicode
-- [ ] lib/htmlizer.py:                    unicode):
-- [ ] lib/htmlizer.py:                    htmlcontent += unicode(element)
-- [ ] lib/htmlizer.py:        assert(isinstance(htmlcontent, unicode))
-- [ ] lib/htmlizer.py:        content = content.replace('#ARTICLE-URL#', unicode(self._target_path_for_id_without_targetdir(entry['id'])))
-- [ ] lib/orgformat.py:        assert date_string.__class__ == str or date_string.__class__ == unicode
-- [ ] lib/orgformat.py:            datetime_string.__class__ == unicode
-- [ ] lib/orgformat.py:            datetime_string.__class__ == unicode
-- [ ] lib/orgformat.py:            datetime_string.__class__ == unicode
-- [ ] lib/orgformat.py:            datetime_string.__class__ == unicode
-- [ ] lib/orgformat.py:            datetime_string.__class__ == unicode
-- [ ] lib/orgformat.py:            orgtime.__class__ == unicode
-- [ ] lib/orgformat.py:            orgtime.__class__ == unicode
-- [ ] lib/orgparser.py:        assert filename.__class__ == str or filename.__class__ == unicode
-- [ ] lib/orgparser.py:        assert stars.__class__ == str or stars.__class__ == unicode
-- [ ] lib/orgparser.py:        assert title.__class__ == str or title.__class__ == unicode
-- [ ] lib/orgparser.py:        assert tags.__class__ == str or tags.__class__ == unicode
-- [ ] lib/orgparser.py:        assert(type(list_item) in [str, unicode])
-- [ ] lib/utils.py:        data1 or data2 could be of type: number, string, unicode,
-- [ ] lib/utils.py:        elif type(data1) in [int, float, long, complex, str, unicode]:
-- [ ] lib/utils.py:        @param filename: an unicode string containing a file name
-- [ ] lib/utils.py:        @param tagname: (optional) an unicode string containing a tag name
-- [ ] lib/utils.py:        assert(filename.__class__ == unicode or filename.__class__ == str)
-- [ ] lib/utils.py:            assert(tagname.__class__ == unicode or tagname.__class__ == str)
 
 ** NEXT First list is an implicit article update list showing a changelog [[https://github.com/novoid/lazyblorg/issues/20][GH-issue]]
 :PROPERTIES:

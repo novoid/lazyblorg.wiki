@@ -4012,3 +4012,81 @@ CLOSED: [2017-12-26 Tue 17:52] SCHEDULED: <2017-12-26 Tue>
 - State "DONE"       from "NEXT"       [2017-12-26 Tue 17:52]
 - Rescheduled from "[2017-12-25 Mon]" on [2017-12-25 Mon 20:34]
 :END:
+
+** DONE Migrate to Python3 [[https://github.com/novoid/lazyblorg/issues/22][GH-issue]]
+CLOSED: [2018-09-23 Sun 14:08] SCHEDULED: <2018-09-23 Sun>
+:PROPERTIES:
+:CREATED:  [2018-09-23 Sun 11:05]
+:ARCHIVE_TIME: 2018-09-23 Sun 14:11
+:ARCHIVE_FILE: ~/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: Roadmap
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2018-09-23 Sun 14:08]
+:END:
+
+- 2018-09-23: I somehow thought I did it already :-O
+
+- process
+  1. converting Python 2 to 3: http://python3porting.com/
+     - =2to3 -w myoldscript.py= -> writing
+  2. adapt shebang "python(2)"→"python3"
+     - =#!/usr/bin/env python3=
+  3. check for unicode checks
+     - =assert(type(tag) == unicode)= - there might be redundant checks after 2to3: assert(x=str or x=str)
+
+
+All Python files:
+- [X] ./config.py
+- [X] ./lazyblorg.py
+- [X] ./lib/orgparser.py
+- [X] ./lib/orgformat.py
+- [X] ./lib/htmlizer.py
+- [X] ./lib/utils.py
+- [X] ./tests/lazyblorg_test.py
+- [X] ./lib/tests/pypandoc_test.py
+- [X] ./lib/tests/orgparser_test.py
+- [X] ./lib/tests/htmlizer_test.py
+- [X] ./lib/tests/utils_test.py
+
+"Unicode"-lines:
+- [X] lib/htmlizer.py:        assert(isinstance(links_atom_feed, unicode))
+- [X] lib/htmlizer.py:        assert(isinstance(teaser_atom_feed, unicode))
+- [X] lib/htmlizer.py:        assert(isinstance(content_atom_feed, unicode))
+- [X] lib/htmlizer.py:        assert(isinstance(orgmode, unicode))
+- [X] lib/htmlizer.py:        assert(isinstance(latex, unicode))
+- [X] lib/htmlizer.py:        assert(isinstance(content, unicode))
+- [X] lib/htmlizer.py:        assert(isinstance(content, unicode))
+- [X] lib/htmlizer.py:        assert(isinstance(targetid, unicode) or isinstance(targetid, str))
+- [X] lib/htmlizer.py:        assert(type(content) in [unicode, str])
+- [X] lib/htmlizer.py:                if type(url) not in [unicode, str]:
+- [X] lib/htmlizer.py:                if type(url) not in [unicode, str]:
+- [X] lib/htmlizer.py:                       type(back_reference_title_list[0]['title']) == unicode:
+- [X] lib/htmlizer.py:        Iterates over the contentarray and returns a concatenated string in unicode.
+- [X] lib/htmlizer.py:        @param return: string with collected content strings in unicode
+- [X] lib/htmlizer.py:                    unicode):
+- [X] lib/htmlizer.py:                    htmlcontent += unicode(element)
+- [X] lib/htmlizer.py:        assert(isinstance(htmlcontent, unicode))
+- [X] lib/htmlizer.py:        content = content.replace('#ARTICLE-URL#', unicode(self._target_path_for_id_without_targetdir(entry['id'])))
+- [X] lib/orgformat.py:        assert date_string.__class__ == str or date_string.__class__ == unicode
+- [X] lib/orgformat.py:            datetime_string.__class__ == unicode
+- [X] lib/orgformat.py:            datetime_string.__class__ == unicode
+- [X] lib/orgformat.py:            datetime_string.__class__ == unicode
+- [X] lib/orgformat.py:            datetime_string.__class__ == unicode
+- [X] lib/orgformat.py:            datetime_string.__class__ == unicode
+- [X] lib/orgformat.py:            orgtime.__class__ == unicode
+- [X] lib/orgformat.py:            orgtime.__class__ == unicode
+- [X] lib/orgparser.py:        assert filename.__class__ == str or filename.__class__ == unicode
+- [X] lib/orgparser.py:        assert stars.__class__ == str or stars.__class__ == unicode
+- [X] lib/orgparser.py:        assert title.__class__ == str or title.__class__ == unicode
+- [X] lib/orgparser.py:        assert tags.__class__ == str or tags.__class__ == unicode
+- [X] lib/orgparser.py:        assert(type(list_item) in [str, unicode])
+- [X] lib/utils.py:        data1 or data2 could be of type: number, string, unicode,
+- [X] lib/utils.py:        elif type(data1) in [int, float, long, complex, str, unicode]:
+- [X] lib/utils.py:        assert(filename.__class__ == unicode or filename.__class__ == str)
+- [X] lib/utils.py:            assert(tagname.__class__ == unicode or tagname.__class__ == str)
+
+- install additional packages for Python 3:
+  : pip3 install pypandoc opencv-python werkzeug

@@ -91,7 +91,7 @@ Yes, please do read [[https://github.com/novoid/lazyblorg/wiki][the Wiki]].
     and fixes
 - processing: Python 3.x
   - some dependencies on libraries, nothing fancy
-  - I started with Python 2.x and ported lazyblorg to Python 3 in 2018-09
+  - I started with Python 2.x and ported lazyblorg to Python 3 in 2018-09 via #22
 - output files: static HTML5, CSS3
 
 * Why didn't you use HTML export/org-publish/Elisp/...?

@@ -89,10 +89,9 @@ Yes, please do read [[https://github.com/novoid/lazyblorg/wiki][the Wiki]].
   - my personal Org-mode is from the [[http://orgmode.org/][maint branch of the Org-mode git
     repository]]; so I tend to stay up-to-date to get newest features
     and fixes
-- processing: Python 2.x
+- processing: Python 3.x
   - some dependencies on libraries, nothing fancy
-  - I started with Python 2.x and never got the tension to test Python
-    3.x so far
+  - I started with Python 2.x and ported lazyblorg to Python 3 in 2018-09
 - output files: static HTML5, CSS3
 
 * Why didn't you use HTML export/org-publish/Elisp/...?

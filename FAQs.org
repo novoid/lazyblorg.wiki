@@ -127,7 +127,7 @@ Org-mode syntax (see [[file:Orgmode-Elements.org][Orgmode Elements]]). For the r
 Pandoc which works quite well.
 
 If you are looking for other or more general Org-mode syntax parsers,
-please [[http://orgmode.org/worg/org-tools/][do read this page]].
+please [[http://orgmode.org/worg/org-tools/][do read this page]] and discussions [[https://www.reddit.com/r/emacs/comments/9tkdpq/org_parser/][like this reddit thread]].
 
 [[https://github.com/ctindall/org-blog/issues/12][This issue]] contains a discussion on generalizing the Org mode parser of lazyblorg and move it to an external package. TL;DR: this conversation which resulted in a huge (but good) plan ended up being too much effort for me/lazyblorg.
 

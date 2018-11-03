@@ -113,20 +113,24 @@ summary output:
 * Can I use the Org-mode parser (in Python) for other purposes as well?
 
 Yes, please do read [[https://github.com/novoid/lazyblorg/wiki][the Wiki]] and [[https://github.com/novoid/lazyblorg/blob/master/lib/orgparser.py][lib/orgparser.py]].
-
 Although, you have to modify it a bit since I filter out headings that
-meet the criteria of being a blog article. You also have to know that
+meet the criteria of being a blog article.
+
+You also have to know that
 I did not write a clean parser (separate lexical and syntactic
-analysis) for Org-mode. I used the naïve line-by-line method in order
-to get the sub-set Org-mode syntax done quickly. There certainly is a
-downside of this method in terms of capability and probably also
-maintainability.
+analysis) for Org mode. I used the naïve line-by-line method in order
+to get the sub-set Org mode syntax done quickly. There certainly is a
+downside of this method in terms of capability (blank line between different Org mode elements) and probably also
+maintainability (the main parsing function with its many helper functions is hard to grasp).
 
 Please also note that this parser only implements a sub-set of
 Org-mode syntax (see [[file:Orgmode-Elements.org][Orgmode Elements]]). For the rest, I am using
 Pandoc which works quite well.
 
-If you are looking for other or more general Org-mode syntax parsers,
+However, so far, accepting its syntax limitation, my parser works quite well for lazyblorg so that there is
+not that much pain point to change anything about it.
+
+If you are looking for other and more general Org mode syntax parsers,
 please [[http://orgmode.org/worg/org-tools/][do read this page]] and discussions [[https://www.reddit.com/r/emacs/comments/9tkdpq/org_parser/][like this reddit thread]].
 
 [[https://github.com/ctindall/org-blog/issues/12][This issue]] contains a discussion on generalizing the Org mode parser of lazyblorg and move it to an external package. TL;DR: this conversation which resulted in a huge (but good) plan ended up being too much effort for me/lazyblorg.

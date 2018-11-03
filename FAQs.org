@@ -129,6 +129,8 @@ Pandoc which works quite well.
 If you are looking for other or more general Org-mode syntax parsers,
 please [[http://orgmode.org/worg/org-tools/][do read this page]].
 
+[[https://github.com/ctindall/org-blog/issues/12][This issue]] contains a discussion on generalizing the Org mode parser of lazyblorg and move it to an external package. TL;DR: this conversation which resulted in a huge (but good) plan ended up being too much effort for me/lazyblorg.
+
 * I do have a question but it is not listed here. Where to ask?
 
 Just drop me a line: lazyblorg <at-sign> Karl <minus-sign> Voit <dot> at

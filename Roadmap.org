@@ -1,5 +1,6 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2018-09-23 14:11:48 vk>
+# Time-stamp: <2018-12-17 14:10:47 karl.voit>
+#+CATEGORY: lazyblorg
 
 This file holds notes, ideas, sketches, brainstorming-output related
 to the project. This is the «personal playground» of Karl and his
@@ -374,6 +375,22 @@ CLOSED: [2017-10-29 Sun 13:06] SCHEDULED: <2017-10-29 Sun>
 - State "DONE"       from "NEXT"       [2017-10-29 Sun 13:06]
 :END:
 
+** DONE [#A] reduce INFO log output                                                           :@BWG:
+CLOSED: [2018-12-17 Mon 14:10] SCHEDULED: <2018-12-18 Tue>
+:PROPERTIES:
+:CREATED:  [2018-12-17 Mon 13:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "NEXT"       [2018-12-17 Mon 14:10]
+:END:
+
+- change from INFO to DEBUG:
+  - [X] lazyblorg.py: self.logging.info("Parsing \"%s\" ..." % filename)
+    - replace with general info output for whole block
+  - [X] lib/htmlizer.py:                self.logging.info('Building index of files as stated...
+    - replace with general info output for whole block
+  - [X] lib/htmlizer.py:        self.logging.info('Index of filename dict holds ' + str(len(self.filename_dict)) + ' entries')
+
 ** NEXT First list is an implicit article update list showing a changelog [[https://github.com/novoid/lazyblorg/issues/20][GH-issue]]
 :PROPERTIES:
 :CREATED:  [2018-09-03 Mon 21:29]
@@ -390,11 +407,23 @@ SCHEDULED: <2018-04-14 Sat>
 :END:
 [2018-03-15 Thu 08:00]
 ** STARTED [#A] Link bigger version of an image [[https://github.com/novoid/lazyblorg/issues/17][GH-issue]]
-SCHEDULED: <2018-09-23 Sun>
+SCHEDULED: <2019-01-05 Sat>
 :PROPERTIES:
 :CREATED:  [2018-08-02 Thu 22:16]
 :END:
 :LOGBOOK:
+- Rescheduled from "[2018-12-15 Sat]" on [2018-12-15 Sat 17:09]
+- Rescheduled from "[2018-12-09 Sun]" on [2018-12-09 Sun 18:59]
+- Rescheduled from "[2018-12-02 Sun]" on [2018-12-02 Sun 22:19]
+- Rescheduled from "[2018-11-25 Sun]" on [2018-11-27 Tue 17:18]
+- Rescheduled from "[2018-11-24 Sat]" on [2018-11-25 Sun 12:31]
+- Rescheduled from "[2018-11-17 Sat]" on [2018-11-17 Sat 23:36]
+- Rescheduled from "[2018-11-10 Sat]" on [2018-11-11 Sun 12:21]
+- Rescheduled from "[2018-11-04 Sun]" on [2018-11-04 Sun 21:40]
+- Rescheduled from "[2018-10-22 Mon]" on [2018-10-28 Sun 13:24]
+- Rescheduled from "[2018-10-13 Sat]" on [2018-10-13 Sat 14:21]
+- Rescheduled from "[2018-09-30 Sun]" on [2018-10-07 Sun 21:07]
+- Rescheduled from "[2018-09-23 Sun]" on [2018-09-23 Sun 17:52]
 - Rescheduled from "[2018-09-22 Sat]" on [2018-09-22 Sat 21:51]
 - Rescheduled from "[2018-09-16 Sun]" on [2018-09-16 Sun 09:56]
 - Rescheduled from "[2018-09-14 Fri]" on [2018-09-14 Fri 22:38]
@@ -457,12 +486,12 @@ image_without_exif.save('image_file_without_exif.jpeg')
 - simple example: https://codepen.io/mor10/pen/QvmLpd
 - https://gridbyexample.com/
 
-** NEXT warn alternative filename - debug only as long as file found
-SCHEDULED: <2018-05-21 Mon>
+** NEXT warn alternative filename: only print debug message as long as file is found
 :PROPERTIES:
 :CREATED:  [2017-12-28 Thu 13:37]
 :END:
 :LOGBOOK:
+- Not scheduled, was "[2018-05-21 Mon]" on [2018-11-12 Mon 14:26]
 - Rescheduled from "[2018-05-20 Sun]" on [2018-05-20 Sun 23:33]
 - Rescheduled from "[2018-05-13 Sun]" on [2018-05-13 Sun 17:53]
 - Rescheduled from "[2018-04-14 Sat]" on [2018-05-10 Thu 12:28]
@@ -545,6 +574,52 @@ SCHEDULED: <2018-05-21 Mon>
 - Rescheduled from "[2017-07-21 Fri]" on [2017-07-22 Sat 08:28]
 - Rescheduled from "[2017-07-20 Thu]" on [2017-07-21 Fri 08:02]
 :END:
+
+*** Working examples
+
+- https://www.baty.net/index.xml
+
+#+BEGIN_SRC xml
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Jack Baty&#39;s Blog</title>
+    <link>https://www.baty.net/</link>
+    <description>Recent content on Jack Baty&#39;s Blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 22 Oct 2018 07:34:52 -0400</lastBuildDate>
+        <atom:link href="https://www.baty.net/index.xml" rel="self" type="application/rss+xml" />
+
+
+    <item>
+      <title>Selecting a content directory with Easy-Hugo</title>
+      <link>https://www.baty.net/2018/selecting-a-content-directory-with-easy-hugo/</link>
+      <pubDate>Mon, 22 Oct 2018 07:34:52 -0400</pubDate>
+
+      <guid>https://www.baty.net/2018/selecting-a-content-directory-with-easy-hugo/</guid>
+
+        <description>&lt;p&gt;&lt;a href=&#34;https://github.com/masasam/emacs-easy-hugo&#34;&gt;Easy Hugo&lt;/a&gt; is a handy Emacs mode for posting to Hugo-based blogs. One difficulty I had was that I have many content directories, and easy hugo only included methods for moving through directories one at a time.&lt;/p&gt;
+
+&lt;p&gt;In a related bug report, I suggested that being able to quickly select the content directory would be useful, and the author, &lt;a href=&#34;https://github.com/masasam&#34;&gt;masasam&lt;/a&gt;, just &lt;a href=&#34;https://github.com/masasam/emacs-easy-hugo/issues/42#issuecomment-431795287&#34;&gt;added the feature&lt;/a&gt;. Works great.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&#34;https://www.baty.net/img/2018/2018-10-22_easy-hugo-select-postdir.png&#34; alt=&#34;screenshot&#34; /&gt;&lt;/p&gt;
+</description>
+
+    </item>
+
+  </channel>
+</rss>
+
+#+END_SRC
+
+*** How is Hugo doing things?
+
+- https://github.com/gohugoio/hugo/issues/3473
+  - it's better to drop RSS support and use Atom → Arguments listed!
+- https://github.com/lingxz/er
+  - a Hugo theme implementing Atom feeds
+
 ** NEXT fix: Blog entries can not start with a list                                             :bug:
 :PROPERTIES:
 :CREATED:  [2017-04-23 Sun 12:49]
@@ -1887,6 +1962,23 @@ display: block;
 
 - example: http://www.tbray.org/ongoing/When/200x/2006/04/08/Picture-Frames
   - caution: that's Java
+
+** SOMEDAY micro-blogging; Twitter-replacement; Mastodon                                  :userstory:
+:PROPERTIES:
+:CREATED:  [2018-09-30 Sun 19:55]
+:END:
+:LOGBOOK:
+- State "SOMEDAY"    from              [2018-09-30 Sun 19:55]
+:END:
+
+- motivation
+  - use lazyblorg as a replacement for Twitter/Mastodon
+
+- ideas:
+  - generate ID and title/URL from time
+    - e.g., 2018-09-23T15:49
+      - ID: 2018-09-23T15:49
+      - URL: http://karl-voit.at/2018/09/23/15.49/
 
 ** SOMEDAY Think about a new parser approach using Pandoc filters                      :architecture:
 :PROPERTIES:

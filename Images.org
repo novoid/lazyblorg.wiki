@@ -122,9 +122,9 @@ HTML caption of the image in the blog.
 
 ** Captions, Alt-Text, Width and Alignment
 
-But hey, there so much more: You can use *the =#+CAPTION:= feature* as
+But hey, there so much more: You can use the =#+CAPTION:= feature as
 well. This will supersede the Org-mode link description. Parameters
-within =#+ATTR_HTML:= can be used to *define =alt= text*, alignment, or
+within =#+ATTR_HTML:= can be used to define =alt= text, alignment, or
 the width of an image:
 
 : #+CAPTION: Some beautiful stars in a tree
@@ -138,7 +138,7 @@ This results in HTML code like following:
 : <figcaption>Some beautiful stars in a tree<figcaption/>
 : </figure>
 
-As you can see, when using *the =width= attribute*, the resulting image
+As you can see, when using the =width= attribute, the resulting image
 is also scaled to this width in order to maximize transmission speed
 and browser performance. Currently, there is only support for defining
 the width and not the height.
@@ -162,7 +162,7 @@ in multiple lines:
 : #+ATTR_HTML: :align right :width 300
 : [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][Remember, if there is an CAPTION, this title gets ignored]]
 
-Currently, lazyblorg supports following *alignment parameters*:
+Currently, lazyblorg supports following alignment parameters:
 
 - =:align left=
   - left-aligned image, nothing on the right hand side
@@ -170,7 +170,7 @@ Currently, lazyblorg supports following *alignment parameters*:
   - right-aligned image, nothing on the left hand side
 - =:align center=
   - centered image, nothing on the right or left of it
-  - This is *the default alignment* if there is no =align= parameter found.
+  - This is /the default alignment/ if there is no =align= parameter found.
 - =:align float-left=
   - left-aligned image where the follow-up paragraph floats around the image
 - =:align float-right=
@@ -187,8 +187,8 @@ You can decide to include a scaled smaller image to the blog article
 as explained above. Additionally, lazyblorg offers you the possibility
 to link a different sized image. This enables the reader to click on a
 small image in order to get a bigger version. To do so, you have to
-use an additional =ATTR_HTML= parameter to *define the size of the
-linked image: =linked-image-width=* which looks like this:
+use an additional =ATTR_HTML= parameter to define the size of the
+linked image: =linked-image-width= which looks like this:
 
 : #+ATTR_HTML: :width 200 :linked-image-width 1500
 : [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][Remember, if there is an CAPTION, this title gets ignored]]

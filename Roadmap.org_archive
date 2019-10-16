@@ -4090,3 +4090,92 @@ All Python files:
 
 - install additional packages for Python 3:
   : pip3 install pypandoc opencv-python werkzeug
+
+** DONE Link bigger version of an image [[https://github.com/novoid/lazyblorg/issues/17][GH-issue]]
+CLOSED: [2019-10-16 Wed 20:44] SCHEDULED: <2019-10-12 Sat>
+:PROPERTIES:
+:CREATED:  [2018-08-02 Thu 22:16]
+:ARCHIVE_TIME: 2019-10-16 Wed 20:44
+:ARCHIVE_FILE: /home/karl/src/lazyblorg/wiki/Roadmap.org
+:ARCHIVE_OLPATH: Roadmap of lazyblorg
+:ARCHIVE_CATEGORY: lazyblorg
+:ARCHIVE_TODO: DONE
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED"    [2019-10-16 Wed 20:44]
+- Rescheduled from "[2019-07-15 Mon]" on [2019-10-12 Sat 12:07]
+- Rescheduled from "[2019-06-23 Sun]" on [2019-06-23 Sun 13:05]
+- Rescheduled from "[2019-06-01 Sat]" on [2019-06-01 Sat 11:23]
+- Rescheduled from "[2019-05-26 Sun]" on [2019-05-26 Sun 21:01]
+- Rescheduled from "[2019-05-11 Sat]" on [2019-05-11 Sat 09:22]
+- Rescheduled from "[2019-05-06 Mon]" on [2019-05-06 Mon 18:16]
+- Rescheduled from "[2019-05-03 Fri]" on [2019-05-03 Fri 16:11]
+- Rescheduled from "[2019-04-07 Sun]" on [2019-04-07 Sun 17:08]
+- Rescheduled from "[2019-03-23 Sat]" on [2019-03-26 Tue 08:26]
+- Rescheduled from "[2019-03-17 Sun]" on [2019-03-17 Sun 16:19]
+- Rescheduled from "[2019-03-10 Sun]" on [2019-03-10 Sun 21:10]
+- Rescheduled from "[2019-02-24 Sun]" on [2019-02-24 Sun 14:14]
+- Rescheduled from "[2019-02-02 Sat]" on [2019-02-03 Sun 11:01]
+- Rescheduled from "[2019-01-27 Sun]" on [2019-01-27 Sun 18:41]
+- Rescheduled from "[2019-01-20 Sun]" on [2019-01-20 Sun 18:22]
+- Rescheduled from "[2019-01-13 Sun]" on [2019-01-13 Sun 18:36]
+- Rescheduled from "[2019-01-06 Sun]" on [2019-01-06 Sun 16:19]
+- Rescheduled from "[2018-12-15 Sat]" on [2018-12-15 Sat 17:09]
+- Rescheduled from "[2018-12-09 Sun]" on [2018-12-09 Sun 18:59]
+- Rescheduled from "[2018-12-02 Sun]" on [2018-12-02 Sun 22:19]
+- Rescheduled from "[2018-11-25 Sun]" on [2018-11-27 Tue 17:18]
+- Rescheduled from "[2018-11-24 Sat]" on [2018-11-25 Sun 12:31]
+- Rescheduled from "[2018-11-17 Sat]" on [2018-11-17 Sat 23:36]
+- Rescheduled from "[2018-11-10 Sat]" on [2018-11-11 Sun 12:21]
+- Rescheduled from "[2018-11-04 Sun]" on [2018-11-04 Sun 21:40]
+- Rescheduled from "[2018-10-22 Mon]" on [2018-10-28 Sun 13:24]
+- Rescheduled from "[2018-10-13 Sat]" on [2018-10-13 Sat 14:21]
+- Rescheduled from "[2018-09-30 Sun]" on [2018-10-07 Sun 21:07]
+- Rescheduled from "[2018-09-23 Sun]" on [2018-09-23 Sun 17:52]
+- Rescheduled from "[2018-09-22 Sat]" on [2018-09-22 Sat 21:51]
+- Rescheduled from "[2018-09-16 Sun]" on [2018-09-16 Sun 09:56]
+- Rescheduled from "[2018-09-14 Fri]" on [2018-09-14 Fri 22:38]
+- Rescheduled from "[2018-09-03 Mon]" on [2018-09-02 Sun 17:29]
+:END:
+
+- see also: https://www.reddit.com/r/orgmode/comments/92kv1y/how_to_define_the_syntax_to_link_a_different/
+
+#+BEGIN_QUOTE
+This syntax has worked well for me:
+
+: #+name: fig__unicorn
+: #+caption: Some caption
+: [[file:large-image.png][file:small-image.png]]
+
+Exporting to HTML (inbuilt ox-html) gives:
+
+: <div id="org1732760" class="figure">
+:   <p>
+:     <a href="large-image.png">
+:       <img src="small-image.png" alt="small-image.png" />
+:     </a>
+:   </p>
+:   <p>
+:     <span class="figure-number">Figure 1: </span>
+:     Some caption
+:   </p>
+: </div>
+#+END_QUOTE
+
+- [X] remove exif metadata for original size images: https://stackoverflow.com/questions/19786301/python-remove-exif-info-from-images
+#+BEGIN_SRC python
+from PIL import Image
+
+image_file = open('image_file.jpeg')
+image = Image.open(image_file)
+
+# next 3 lines strip exif
+data = list(image.getdata())
+image_without_exif = Image.new(image.mode, image.size)
+image_without_exif.putdata(data)
+
+image_without_exif.save('image_file_without_exif.jpeg')
+#+END_SRC
+
+- [X] is language information available when rendering this?
+  - [X] if yes: add "(click for larger version)" to caption

@@ -5,16 +5,30 @@
 You have /three/ different possibilities to embed images to a blog post:
 
 1. Using a standard HTML snippet
-2. Using the proposed =tsfile:= custom link using a defined set of folders to search for images (=DIRECTORIES_WITH_IMAGE_ORIGINALS=) /only/
-3. Using the proposed =tsfile:= custom link using a defined set of folders to search for images (=DIRECTORIES_WITH_IMAGE_ORIGINALS=) /and/ also using your [[https://github.com/novoid/memacs][Memacs]] index of the [[https://github.com/novoid/Memacs/blob/master/docs/memacs_filenametimestamps.org][filenametimestamps module]]
+2. Using the proposed =tsfile:= custom link using a defined set of
+   folders to search for images (=DIRECTORIES_WITH_IMAGE_ORIGINALS=)
+   /only/
+3. Using the proposed =tsfile:= custom link using a defined set of
+   folders to search for images (=DIRECTORIES_WITH_IMAGE_ORIGINALS=)
+   /and/ also using your [[https://github.com/novoid/memacs][Memacs]] index of the [[https://github.com/novoid/Memacs/blob/master/docs/memacs_filenametimestamps.org][filenametimestamps module]]
 
-Of course, HTML snippets always work. You can combine all three methods above.
+Of course, HTML snippets always work. You can combine all three
+methods above.
 
-The easiest to start with is the HTML snippet method. The downside is, that you have to link to publicly available images.
+The easiest to start with is the HTML snippet method. The downside is,
+that you have to link to publicly available images.
 
-The =tsfile:= method with a simple lookup within =DIRECTORIES_WITH_IMAGE_ORIGINALS= is quite easy to set-up. You just have to make sure that all linked images are within the set of defined folders. This also comes with the algorithm that finds your files even when they are renamed by [[https://github.com/novoid/filetags][tagging]]. See "Smart tsfile Image File Search" below for details.
+The =tsfile:= method with a simple lookup within
+=DIRECTORIES_WITH_IMAGE_ORIGINALS= is quite easy to set-up. You just
+have to make sure that all linked images are within the set of defined
+folders. This also comes with the algorithm that finds your files even
+when they are renamed by [[https://github.com/novoid/filetags][tagging]]. See "Smart tsfile Image File Search"
+below for details.
 
-The =tsfile:= method in combination with Memacs has a huge advantage: You don't have to worry again, where your image files are located. You can even move them around within your file system without breaking any links on your blog. Indexing your files is done by Memacs.
+The =tsfile:= method in combination with Memacs has a huge advantage:
+You don't have to worry again, where your image files are located. You
+can even move them around within your file system without breaking any
+links on your blog. Indexing your files is done by Memacs.
 
 * Embedding Images via HTML
 
@@ -78,10 +92,12 @@ So if you want to embed image files, you must configure
 
 * Embedding tsfile Image Files
 
-You have may different choices on how to embed image files in a blog
-article of yours.
+For embedding image files via the =tsfile:= method, you have many
+options that provides you a maximum of flexibility.
 
-The simplest one:
+** Basics
+
+The simplest one: a *tsfile-link to an image file*
 
 : [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg]]
 
@@ -97,16 +113,18 @@ On the downside, you get random results when using the very same file
 name for different image files. However, I tend to classify this as an
 edge-case.
 
-Of course, you can use your Org-mode link description as usual:
+Of course, you can use your Org-mode *link description* as usual:
 
 : [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][This photo of stars at night is awesome]]
 
 The description =This photo of stars at night is awesome= becomes the
 HTML caption of the image in the blog.
 
-But hey, there so much more: You can use the =#+CAPTION:= feature as
+** Captions, Alt-Text, Width and Alignment
+
+But hey, there so much more: You can use *the =#+CAPTION:= feature* as
 well. This will supersede the Org-mode link description. Parameters
-within =#+ATTR_HTML:= can be used to define =alt= text, alignment, or
+within =#+ATTR_HTML:= can be used to *define =alt= text*, alignment, or
 the width of an image:
 
 : #+CAPTION: Some beautiful stars in a tree
@@ -120,14 +138,20 @@ This results in HTML code like following:
 : <figcaption>Some beautiful stars in a tree<figcaption/>
 : </figure>
 
-As you can see, when using the =width= attribute, the resulting image
+As you can see, when using *the =width= attribute*, the resulting image
 is also scaled to this width in order to maximize transmission speed
 and browser performance. Currently, there is only support for defining
 the width and not the height.
 
-If you do not provide a =width= attribute, the original image is embedded without changes. This may result in large transfer volume and slow page performance. This also exposes all meta-data of the photograph such as GPS location, time-stamps, details about your digital camera, and so forth.
+If you do not provide a =width= attribute, the original image is
+embedded without changes. This may result in large transfer volume and
+slow page performance. This also exposes all meta-data of the
+photograph such as GPS location, time-stamps, details about your
+digital camera, and so forth.
 
-When the image is scaled using a =width= parameter, a new, fresh image is created without the meta-data of the original image, preserving your privacy as well.
+When the image is scaled using a =width= parameter, a new, fresh image
+is created without the meta-data of the original image, preserving
+your privacy as well.
 
 You can use multiple =ATTR_HTML= lines to define multiple parameters
 in multiple lines:
@@ -138,7 +162,7 @@ in multiple lines:
 : #+ATTR_HTML: :align right :width 300
 : [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][Remember, if there is an CAPTION, this title gets ignored]]
 
-Currently, lazyblorg supports following alignment parameters:
+Currently, lazyblorg supports following *alignment parameters*:
 
 - =:align left=
   - left-aligned image, nothing on the right hand side
@@ -156,6 +180,42 @@ Be careful with the =float-= options: be sure to follow-up those
 images with paragraphs that contain enough text to float until the
 bottom of the image. Otherwise, there could be overlapping page
 elements.
+
+** Linking a Larger Image Version
+
+You can decide to include a scaled smaller image to the blog article
+as explained above. Additionally, lazyblorg offers you the possibility
+to link a different sized image. This enables the reader to click on a
+small image in order to get a bigger version. To do so, you have to
+use an additional =ATTR_HTML= parameter to *define the size of the
+linked image: =linked-image-width=* which looks like this:
+
+: #+ATTR_HTML: :width 200 :linked-image-width 1500
+: [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][Remember, if there is an CAPTION, this title gets ignored]]
+
+This example would insert the image with 200 pixel width. When
+clicking on this small image, the user is shown the same image with
+1500 pixel width.
+
+Allowed values for the =linked-image-width= parameter are: =none= or
+=original= or an integer value greater than zero. The value =none=
+omits the linked image which reflects the same as omitting the
+=linked-image-width= parameter altogether. The value =original= links
+the image in its original size, without scaling. If you set the value
+to a number, the linked image width gets scaled to this number of
+pixels.
+
+In the =config.py= you may modify =CLUE_TEXT_FOR_LINKED_IMAGES= which
+contains textual clues for the page reader that there is a linked
+image to click on. You may change the styling for it by modifying
+=.figcaption-clue-link= within the SCSS template.
+
+** Images Without Exif Metadata
+
+Any embedded or linked images via the =tsfile:= method get stripped
+from their [[https://en.wikipedia.org/wiki/Exif][Exif metadata]]. This ensures a maximum level of privacy
+without leaking the camera you were using, the date and time when you
+took the photograph and the GPS coordinates.
 
 * Smart tsfile Image File Search
 
@@ -198,7 +258,7 @@ In this case, a snippet might look like following:
 : # --
 : #+CAPTION: ${3:caption}
 : #+ATTR_HTML: :alt ${4:alterantive-text for the image}
-: #+ATTR_HTML: :align ${5:$$(yas-choose-value '("left" "center" "right" "float-left" "float-right"))} :width ${6:width in pixel}
+: #+ATTR_HTML: :align ${5:$$(yas-choose-value '("left" "center" "right" "float-left" "float-right"))} :width ${6:width in pixel} :linked-image-width ${7:none, original or width in pixel}
 : [[tsfile:$1][: ${2:$$(unless yas-modified-p
 :  (let ((field (nth 0 (yas--snippet-fields (first (yas--snippets-at-point))))))
 :    (concat (buffer-substring (yas--field-start field) (yas--field-end field)))))}]] $0

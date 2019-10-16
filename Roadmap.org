@@ -1,5 +1,5 @@
 # -*- mode: org; coding: utf-8; -*-
-# Time-stamp: <2018-12-17 14:10:47 karl.voit>
+# Time-stamp: <2019-10-16 20:44:59 vk>
 #+CATEGORY: lazyblorg
 
 This file holds notes, ideas, sketches, brainstorming-output related
@@ -396,81 +396,30 @@ CLOSED: [2018-12-17 Mon 14:10] SCHEDULED: <2018-12-18 Tue>
 :CREATED:  [2018-09-03 Mon 21:29]
 :END:
 ** NEXT test links in captions
-SCHEDULED: <2018-04-14 Sat>
 :PROPERTIES:
 :CREATED:  [2018-03-16 Fri 22:04]
 :END:
 :LOGBOOK:
+- Not scheduled, was "[2018-04-14 Sat]" on [2019-02-15 Fri 15:17]
 - Rescheduled from "[2018-04-07 Sat]" on [2018-04-08 Sun 21:49]
 - Rescheduled from "[2018-04-01 Sun]" on [2018-04-03 Tue 21:39]
 - Rescheduled from "[2018-03-18 Sun]" on [2018-03-18 Sun 20:21]
 :END:
 [2018-03-15 Thu 08:00]
-** STARTED [#A] Link bigger version of an image [[https://github.com/novoid/lazyblorg/issues/17][GH-issue]]
-SCHEDULED: <2019-01-05 Sat>
+** NEXT Wiki: document the auto-tags feature
+SCHEDULED: <2019-10-16 Wed>
 :PROPERTIES:
-:CREATED:  [2018-08-02 Thu 22:16]
+:CREATED:  [2019-10-16 Wed 20:44]
 :END:
-:LOGBOOK:
-- Rescheduled from "[2018-12-15 Sat]" on [2018-12-15 Sat 17:09]
-- Rescheduled from "[2018-12-09 Sun]" on [2018-12-09 Sun 18:59]
-- Rescheduled from "[2018-12-02 Sun]" on [2018-12-02 Sun 22:19]
-- Rescheduled from "[2018-11-25 Sun]" on [2018-11-27 Tue 17:18]
-- Rescheduled from "[2018-11-24 Sat]" on [2018-11-25 Sun 12:31]
-- Rescheduled from "[2018-11-17 Sat]" on [2018-11-17 Sat 23:36]
-- Rescheduled from "[2018-11-10 Sat]" on [2018-11-11 Sun 12:21]
-- Rescheduled from "[2018-11-04 Sun]" on [2018-11-04 Sun 21:40]
-- Rescheduled from "[2018-10-22 Mon]" on [2018-10-28 Sun 13:24]
-- Rescheduled from "[2018-10-13 Sat]" on [2018-10-13 Sat 14:21]
-- Rescheduled from "[2018-09-30 Sun]" on [2018-10-07 Sun 21:07]
-- Rescheduled from "[2018-09-23 Sun]" on [2018-09-23 Sun 17:52]
-- Rescheduled from "[2018-09-22 Sat]" on [2018-09-22 Sat 21:51]
-- Rescheduled from "[2018-09-16 Sun]" on [2018-09-16 Sun 09:56]
-- Rescheduled from "[2018-09-14 Fri]" on [2018-09-14 Fri 22:38]
-- Rescheduled from "[2018-09-03 Mon]" on [2018-09-02 Sun 17:29]
-:END:
+** SOMEDAY jpegoptim - optimizing image files
 
-- see also: https://www.reddit.com/r/orgmode/comments/92kv1y/how_to_define_the_syntax_to_link_a_different/
+ [2018-03-28 Wed 13:01]
+      - https://github.com/tjko/jpegoptim
+      - https://www.garron.me/en/bits/optimize-compress-jpg-png.html
+        - How JPEG and PNG could be optimized
 
-#+BEGIN_QUOTE
-This syntax has worked well for me:
-
-: #+name: fig__unicorn
-: #+caption: Some caption
-: [[file:large-image.png][file:small-image.png]]
-
-Exporting to HTML (inbuilt ox-html) gives:
-
-: <div id="org1732760" class="figure">
-:   <p>
-:     <a href="large-image.png">
-:       <img src="small-image.png" alt="small-image.png" />
-:     </a>
-:   </p>
-:   <p>
-:     <span class="figure-number">Figure 1: </span>
-:     Some caption
-:   </p>
-: </div>
-#+END_QUOTE
-
-- [ ] remove exif metadata for original size images: https://stackoverflow.com/questions/19786301/python-remove-exif-info-from-images
-#+BEGIN_SRC python
-from PIL import Image
-
-image_file = open('image_file.jpeg')
-image = Image.open(image_file)
-
-# next 3 lines strip exif
-data = list(image.getdata())
-image_without_exif = Image.new(image.mode, image.size)
-image_without_exif.putdata(data)
-
-image_without_exif.save('image_file_without_exif.jpeg')
-#+END_SRC
-
-- [ ] is language information available when rendering this?
-  - [ ] if yes: add "(click for larger version)" to caption
+** NEXT publish an Install setup Screencast
+[2018-09-25 Tue 20:16]
 
 ** NEXT override auto-tags using manual tags
 

@@ -101,4 +101,4 @@ Parsed but has no effect. Raise an issue or send a merge request in case you nee
 
 * ASCII
 
-Parsed but has no effect. Raise an issue or send a merge request in case you need it.
+Not parsed, causing an error. Raise an issue or send a merge request in case you need it.

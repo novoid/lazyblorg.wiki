@@ -22,6 +22,8 @@ description on the labels used in the sanitizing tables below.
 
 * [[file:Headings.org][Headings]]
 
+* [[file:Tags.org][Tags]]
+
 * [[file:Drawers.org][Drawers]]
 
 * [[file:Paragraphs.org][Paragraphs]]

@@ -54,3 +54,6 @@ For example: the first article below with the ID
 : visit [[id:2017-06-04-interesting][my other article]] in this blog.
 
 See [[file:Sanitizing.org][Sanitizing]] for all elements that may contain those internal links.
+
+If you need to use internal links within examples that should not get
+sanitized, please make sure they contain =ignoreme= somewhere.

@@ -101,14 +101,24 @@ Yes, please do read [[https://github.com/novoid/lazyblorg/wiki][the Wiki]].
 
 Please do read my statement on [[https://github.com/novoid/lazyblorg/issues/2][GitHub]].
 
-* Isn't this quite slow?
+* Isn't the generating process quite slow?
 
-As with 2018-07-25, the parser and htmlizer is performing pretty well
-in my opinion. When I re-generate [[http://karl-voit.at][my whole blog]], I currently get this
-summary output:
+As of 2018-07-25, the parser and htmlizer is performing pretty well
+in my opinion on intel i5-4250U (intel NUC Haswell), 16 GB RAM,
+hard-disk (no SSD). When I re-generate [[http://karl-voit.at][my whole blog]], I currently get
+this summary output:
 
 : Parsed 25 Org-mode files with 641744 lines (in 6.91 seconds)
 : Generated 590 articles: 17 persistent, 475 temporal, 97 tag-pages, the entry page, and also scaled 3 images (in 43.41 seconds)
+
+Update 2021-11-14: I switched to AMD Ryzen 7 4800U with 32GB of RAM
+and the same hard-disk (no SSD). Of course, I added more Org content,
+got rid of some rarely used tags, and index much more files. Output is
+now:
+
+: Parsed 23 Org-mode files with 714065 lines (in 1.96 seconds)
+: Built index for 555302 files (in 3.36 seconds)
+: Generated 730 articles: 34 persistent, 620 temporal, 75 tag-pages, the entry page, and scaled 0 images (in 71.27 seconds)
 
 * Can I use the Org-mode parser (in Python) for other purposes as well?
 

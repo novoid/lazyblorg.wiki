@@ -113,8 +113,15 @@ this summary output:
 
 Update 2021-11-14: I switched to AMD Ryzen 7 4800U with 32GB of RAM
 and the same hard-disk (no SSD). Of course, I added more Org content,
-got rid of some rarely used tags, and index much more files. Output is
-now:
+got rid of some rarely used tags, and index much more files. 
+
+The output for the end-to-end tests is now:
+
+: Parsed 9 Org-mode files with 2757 lines (in 0.42 seconds)
+: Built index for 556694 files (in 21.53 seconds)
+: Generated 37 articles: 3 persistent, 28 temporal, 5 tag-pages, the entry page, and scaled 0 images (in 27.14 seconds)
+
+And for my current blog it is:
 
 : Parsed 23 Org-mode files with 714065 lines (in 1.96 seconds)
 : Built index for 555302 files (in 3.36 seconds)

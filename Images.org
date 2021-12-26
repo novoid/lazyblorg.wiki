@@ -120,6 +120,10 @@ Of course, you can use your Org-mode *link description* as usual:
 The description =This photo of stars at night is awesome= becomes the
 HTML caption of the image in the blog.
 
+If the link description is an URL, the whole image will be a link to that URL:
+
+: [[tsfile:2017-03-11T18.29.21 Stars at night -- mytag.jpg][https://Karl-Voit.at]]
+
 ** Captions, Alt-Text, Width and Alignment
 
 But hey, there so much more: You can use the =#+CAPTION:= feature as
@@ -209,6 +213,9 @@ In the =config.py= you may modify =CLUE_TEXT_FOR_LINKED_IMAGES= which
 contains textual clues for the page reader that there is a linked
 image to click on. You may change the styling for it by modifying
 =.figcaption-clue-link= within the SCSS template.
+
+Please note that you must not use a =width= attribute other than
+=none= when the link description is an URL.
 
 ** Images Without Exif Metadata
 

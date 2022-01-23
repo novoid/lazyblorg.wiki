@@ -127,6 +127,13 @@ And for my current blog it is:
 : Built index for 555302 files (in 3.36 seconds)
 : Generated 730 articles: 34 persistent, 620 temporal, 75 tag-pages, the entry page, and scaled 0 images (in 71.27 seconds)
 
+An example run with scaling 11 images:
+
+: Parsed 23 Org-mode files with 735384 lines (in 2.62 seconds)
+: Built index for 568965 files (in 3.76 seconds)                                                                                      
+: Generated 752 articles: 35 persistent, 641 temporal, 75 tag-pages, the entry page, and scaled 11 images (in 83.74 seconds)
+
+
 * Can I use the Org-mode parser (in Python) for other purposes as well?
 
 Yes, please do read [[https://github.com/novoid/lazyblorg/wiki][the Wiki]] and [[https://github.com/novoid/lazyblorg/blob/master/lib/orgparser.py][lib/orgparser.py]].

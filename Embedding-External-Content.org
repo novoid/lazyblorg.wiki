@@ -2,12 +2,13 @@
 
 --------------
 
-Using HTML blocks, you can embed arbitrary tings into your blog
+Using HTML blocks, you can embed arbitrary things into your blog
 articles. This page summarizes common snippets you might as well want
 to use in [[https://github.com/joaotavora/yasnippet][yasnippet]] templates.
 
 Please do read about [[https://github.com/novoid/lazyblorg/wiki/Orgmode-Elements#html][HTML blocks]] to include HTML snippets such as
-tweets or YouTube videos.
+tweets or YouTube videos. For embedding images, please do refer to
+[[https://github.com/novoid/lazyblorg/wiki/Images][this page instead]].
 
 * Embed Tweets into Your Blog Article
 

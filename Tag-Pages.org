@@ -36,3 +36,9 @@ Minimal example:
 : :END:
 :
 : I wrote my own blog framework…
+
+* TagTrees: Drill-Down Navigation
+
+Each tag page also offers a drill-down navigation via [[file:TagTrees.org][TagTrees]].
+TagTrees let readers combine multiple tags to narrow down the list of
+articles. See the [[file:TagTrees.org][TagTrees]] page for details and examples.

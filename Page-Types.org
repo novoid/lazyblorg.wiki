@@ -27,3 +27,10 @@ that still should be published.
 * [[file:Entry-Page.org][Entry Page]]
 
 * [[file:Templates.org][Templates]]
+
+* [[file:Snippets.org][Snippets]] (not published)
+
+Snippets are reusable content fragments tagged with =lbsnippet=. They
+are resolved during generation and their content is inserted wherever
+they are referenced. Snippet entries themselves are not published as
+blog pages.

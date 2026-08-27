@@ -15,6 +15,8 @@ For *users of lazyblorg*:
 - [[file:Snippets.org][Snippets]] - reusable content fragments that can be referenced from
   any blog article
 - [[file:Feeds.org][Feeds]] - Atom feeds generated to notify your visitors on new articles
+- [[file:Hashtags.org][Hashtags]] - the hashtags lazyblorg generates for sharing and commenting
+  your articles on Mastodon and how to export them to a file
 - [[file:FAQs.org][FAQs]] - frequently asked questions
 - [[file:Roadmap.org][Roadmap]] - what will be developed in the future
 - [[file:Project-Origin.org][Project Origin]] - some stories about the origin of this project and its name
